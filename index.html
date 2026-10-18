@@ -1222,17 +1222,28 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
  };
  assegnaPersonaVest('vesPerson','vesNome','vesBadge');
  assegnaPersonaVest('vaPerson','vaNome','vaBadge','vaTipo');
- const aggiornaDisponibilitaConsegna=()=>{
+ const aggiornaDisponibilitaConsegna=(mantieniScelta=false)=>{
   if(!$('#vaArt')||!$('#vaTag')||!$('#vaCond'))return;
   const matching=(stock||[]).filter(x=>x.articolo===$('#vaArt').value&&x.taglia===$('#vaTag').value);
-  const disponibileStato=matching.reduce((n,x)=>n+(x.condizione===$('#vaCond').value?Number(x.quantita||0):0),0);
-  const totale=matching.reduce((n,x)=>n+Number(x.quantita||0),0);
+  const qty=Math.max(1,Number($('#vaQty')?.value)||1);
+  const byState=new Map();
+  matching.forEach(x=>byState.set(x.condizione,(byState.get(x.condizione)||0)+Number(x.quantita||0)));
+  const disponibili=[...byState.entries()].filter(([stato,n])=>n>=qty);
+  const preferenza=['Nuovo','Usato idoneo','Da lavare','Da riparare','Da dismettere'];
+  disponibili.sort((a,b)=>preferenza.indexOf(a[0])-preferenza.indexOf(b[0]));
+  const select=$('#vaCond'),precedente=select.value;
+  select.innerHTML=disponibili.length?disponibili.map(([stato,n])=>'<option value="'+esc(stato)+'">'+esc(stato)+' ('+n+' disponibili)</option>').join(''):'<option value="">Nessuna giacenza sufficiente</option>';
+  const selezionato=mantieniScelta&&disponibili.some(([stato])=>stato===precedente)?precedente:disponibili[0]?.[0]||'';
+  select.value=selezionato;
+  const totale=[...byState.values()].reduce((a,b)=>a+b,0);
   const hint=$('#vaDisponibilita');
-  if(hint)hint.textContent='Disponibili nello stato "'+$('#vaCond').value+'": '+disponibileStato+' · Totale stessa taglia: '+totale+(totale>disponibileStato?' (verifica lo stato dei capi)':'');
+  if(hint)hint.textContent=selezionato?'Stato proposto automaticamente: '+selezionato+' · Disponibili: '+byState.get(selezionato)+' · Totale taglia: '+totale:(totale?'La quantità richiesta non è disponibile in un singolo stato. Riduci la quantità o verifica le giacenze.':'Nessun capo disponibile per questa taglia.');
  };
  if($('#vaCond')){
   const box=document.createElement('p');box.id='vaDisponibilita';box.className='hint';$('#vaConsegna').before(box);
-  ['vaArt','vaTag','vaCond'].forEach(id=>$('#'+id).addEventListener('change',aggiornaDisponibilitaConsegna));
+  ['vaArt','vaTag','vaQty'].forEach(id=>$('#'+id).addEventListener('change',()=>aggiornaDisponibilitaConsegna(false)));
+  $('#vaQty').addEventListener('input',()=>aggiornaDisponibilitaConsegna(false));
+  $('#vaCond').addEventListener('change',()=>aggiornaDisponibilitaConsegna(true));
   aggiornaDisponibilitaConsegna();
  }
  if($('#vaConsegna'))$('#vaConsegna').onclick=async()=>{

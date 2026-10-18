@@ -1073,6 +1073,18 @@ async function renderVestiario(){
  const verbaliRestituzione=vestiarioMostraAssegnazioni?await safe(sb.from('mag_vestiario_verbali_restituzione').select('*').order('registrato_il',{ascending:false}).limit(100)):[];
  const storico=vestiarioMostraStorico?await safe(sb.from('mag_vestiario_movimenti').select('*').order('creato_il',{ascending:false}).limit(150)):[];
  const movimentiAnnuali=vestiarioMostraAssegnazioni?await safe(sb.from('mag_vestiario_movimenti').select('*').order('creato_il',{ascending:false}).limit(1000)):[];
+ let anagraficaVestiario=[];
+ try{const r=await sb.from('personale').select('badge,nome_completo,nome,cognome,attivo,stato_anagrafico,dipendente').limit(1000);if(!r.error)anagraficaVestiario=r.data||[];}catch(e){console.warn('Elenco personale non disponibile',e)}
+ const personeVest=new Map();
+ const addPersonaVest=(badge,nominativo,tipo)=>{
+  const b=String(badge||'').trim(),n=String(nominativo||'').trim();if(!n)return;
+  const key=b||n.toLocaleLowerCase('it');if(!personeVest.has(key))personeVest.set(key,{badge:b,nome:n,tipo:tipo==='Dipendente'?'Dipendente':'Volontario'});
+ };
+ anagraficaVestiario.forEach(a=>{if(a.attivo===false||/cessat|dimess|espuls|inattiv/.test(String(a.stato_anagrafico||'').toLowerCase()))return;addPersonaVest(a.badge,a.nome_completo||[a.cognome,a.nome].filter(Boolean).join(' '),a.dipendente?'Dipendente':'Volontario')});
+ (assegnazioni||[]).forEach(a=>addPersonaVest(a.badge,a.nominativo,a.tipo_personale));
+ (censimenti||[]).forEach(a=>addPersonaVest(a.badge,a.nominativo,'Volontario'));
+ const opzioniVest=[...personeVest.values()].sort((a,b)=>a.nome.localeCompare(b.nome,'it'));
+ const opzioniPersonaleVest='<option value="">Seleziona personale…</option>'+opzioniVest.map((a,i)=>'<option value="'+i+'">'+esc(a.nome)+(a.badge?' — Badge '+esc(a.badge):'')+'</option>').join('');
  const p=$('#page-vestiario');
  const available=(stock||[]).reduce((sum,x)=>sum+Number(x.quantita||0),0);
  const daRiordinare=(stock||[]).filter(x=>Number(x.minima)>0&&Number(x.quantita)<Number(x.minima));
@@ -1115,7 +1127,7 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
  <label>Taglia<select id="vesTag"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>4XL</option></select></label>
  <label>Stato del capo<select id="vesCond"><option>Nuovo</option><option>Usato idoneo</option><option>Da lavare</option><option>Da riparare</option><option>Da dismettere</option></select></label>
  <label>Quantità<input type="number" id="vesQty" min="1" step="1" value="1"></label><label>Quantità minima (per carico)<input type="number" id="vesMinima" min="0" step="1" placeholder="Es. 3"></label>
- <label>Nominativo destinatario / restitutore<input id="vesNome" placeholder="Nome e cognome"></label>
+ <label>Nominativo destinatario / restitutore<select id="vesPerson">${opzioniPersonaleVest}</select><input id="vesNome" placeholder="Nome e cognome" readonly></label>
  <label>Badge (facoltativo)<input id="vesBadge" placeholder="Numero badge"></label>
  <label>Note<input id="vesNote" placeholder="Dettagli consegna o restituzione"></label>
  </div><p class="hint">Per consegne e restituzioni indicare il nominativo. Il materiale consegnato viene scalato dalla giacenza.</p>
@@ -1132,8 +1144,8 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
 </div>`:''}
  ${vestiarioMostraStorico?`<div class="panel"><h3>Archivio movimenti vestiario</h3><p class="hint">Storico riservato agli account autorizzati del magazzino.</p><div class="table-wrap"><table><thead><tr><th>Data</th><th>Operazione</th><th>Articolo</th><th>Taglia</th><th>Q.tà</th><th>Nominativo</th><th>Note</th></tr></thead><tbody>${storico.map(x=>`<tr><td>${esc(new Date(x.creato_il).toLocaleString('it-IT'))}</td><td>${esc(x.tipo)}</td><td>${esc(x.articolo)}</td><td>${esc(x.taglia)}</td><td>${esc(x.quantita)}</td><td>${esc(x.nominativo||'—')}</td><td>${esc(x.note||'')}</td></tr>`).join('')||'<tr><td colspan="7">Nessun movimento.</td></tr>'}</tbody></table></div></div>`:''}
  ${vestiarioMostraAssegnazioni?`<div class="panel"><h3>Consegna vestiario</h3><p class="hint">Dopo la consegna puoi stampare subito il verbale. Per ristamparlo usa il pulsante accanto alla consegna già registrata.</p><div class="grid-2">
-<label>Badge personale *<input id="vaBadge" placeholder="Badge del gestionale principale"></label>
-<label>Nominativo *<input id="vaNome" placeholder="Nome e cognome"></label>
+<label>Badge personale *<select id="vaPerson">${opzioniPersonaleVest}</select><input id="vaBadge" placeholder="Badge del gestionale principale" readonly></label>
+<label>Nominativo *<input id="vaNome" placeholder="Nome e cognome" readonly></label>
 <label>Inquadramento<select id="vaTipo"><option>Volontario</option><option>Dipendente</option></select></label>
 <label>Articolo<select id="vaArt"><option>Giacca</option><option>Pantalone</option><option>T-Shirt</option></select></label>
 <label>Taglia<select id="vaTag"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>4XL</option></select></label>
@@ -1203,6 +1215,13 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
   const rows=stock.map(x=>'<tr><td>'+esc(x.articolo)+'</td><td>'+esc(x.taglia)+'</td><td>'+esc(x.condizione)+'</td><td>'+esc(x.quantita)+'</td><td>'+esc(x.minima)+'</td></tr>').join('');
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Inventario vestiario</title><style>@page{size:A4;margin:15mm}body{font:13px Arial;color:#12375d}img{height:64px;float:right}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #aaa;padding:7px;text-align:left}th{background:#edf2f7}</style></head><body><img src="'+logo+'"><h1>Croce Gialla Emergenza ODV</h1><h2>Inventario vestiario</h2><p>Data '+new Date().toLocaleDateString('it-IT')+'</p><table><tr><th>Articolo</th><th>Taglia</th><th>Stato</th><th>Giacenza</th><th>Scorta minima</th></tr>'+rows+'</table><p style="margin-top:35px">Firma responsabile __________________________________</p></body></html>');w.document.close();w.focus();w.addEventListener('load',()=>w.print(),{once:true});
  };
+ const assegnaPersonaVest=(selectId,nomeId,badgeId,tipoId)=>{
+  const el=$('#'+selectId);if(!el)return;
+  el.onchange=()=>{const person=el.value===''?null:opzioniVest[Number(el.value)];$('#'+nomeId).value=person?.nome||'';$('#'+badgeId).value=person?.badge||'';if(tipoId&&person)$('#'+tipoId).value=person.tipo;};
+  el.onchange();
+ };
+ assegnaPersonaVest('vesPerson','vesNome','vesBadge');
+ assegnaPersonaVest('vaPerson','vaNome','vaBadge','vaTipo');
  if($('#vaConsegna'))$('#vaConsegna').onclick=async()=>{
   const q=Number($('#vaQty').value);
   if(!$('#vaBadge').value.trim()||!$('#vaNome').value.trim()||!Number.isInteger(q)||q<1){toast('Inserisci badge, nominativo e quantità valida',true);return}

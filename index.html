@@ -1222,9 +1222,28 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
  };
  assegnaPersonaVest('vesPerson','vesNome','vesBadge');
  assegnaPersonaVest('vaPerson','vaNome','vaBadge','vaTipo');
+ const aggiornaDisponibilitaConsegna=()=>{
+  if(!$('#vaArt')||!$('#vaTag')||!$('#vaCond'))return;
+  const matching=(stock||[]).filter(x=>x.articolo===$('#vaArt').value&&x.taglia===$('#vaTag').value);
+  const disponibileStato=matching.reduce((n,x)=>n+(x.condizione===$('#vaCond').value?Number(x.quantita||0):0),0);
+  const totale=matching.reduce((n,x)=>n+Number(x.quantita||0),0);
+  const hint=$('#vaDisponibilita');
+  if(hint)hint.textContent='Disponibili nello stato "'+$('#vaCond').value+'": '+disponibileStato+' · Totale stessa taglia: '+totale+(totale>disponibileStato?' (verifica lo stato dei capi)':'');
+ };
+ if($('#vaCond')){
+  const box=document.createElement('p');box.id='vaDisponibilita';box.className='hint';$('#vaConsegna').before(box);
+  ['vaArt','vaTag','vaCond'].forEach(id=>$('#'+id).addEventListener('change',aggiornaDisponibilitaConsegna));
+  aggiornaDisponibilitaConsegna();
+ }
  if($('#vaConsegna'))$('#vaConsegna').onclick=async()=>{
   const q=Number($('#vaQty').value);
   if(!$('#vaBadge').value.trim()||!$('#vaNome').value.trim()||!Number.isInteger(q)||q<1){toast('Inserisci badge, nominativo e quantità valida',true);return}
+  const scorteRichieste=(stock||[]).filter(x=>x.articolo===$('#vaArt').value&&x.taglia===$('#vaTag').value);
+  const disponibili=scorteRichieste.filter(x=>x.condizione===$('#vaCond').value).reduce((n,x)=>n+Number(x.quantita||0),0);
+  if(disponibili<q){
+   const alternative=scorteRichieste.filter(x=>Number(x.quantita||0)>=q).map(x=>x.condizione);
+   toast('Disponibilità insufficiente nello stato "'+$('#vaCond').value+'" ('+disponibili+'). '+(alternative.length?'Seleziona lo stato '+alternative.join(' / ')+'.':'Verifica le giacenze per taglia e stato.'),true);return;
+  }
   const b=$('#vaConsegna');b.disabled=true;
   try{const consegnaId=await safe(sb.rpc('mag_consegna_vestiario',{p_badge:$('#vaBadge').value,p_nominativo:$('#vaNome').value,p_tipo_personale:$('#vaTipo').value,p_articolo:$('#vaArt').value,p_taglia:$('#vaTag').value,p_condizione:$('#vaCond').value,p_quantita:q,p_note:$('#vaNote').value}));toast('Consegna registrata');await renderVestiario();if(window.confirm('Consegna registrata correttamente. Vuoi stampare ora il verbale di consegna?')){const pulsante=p.querySelector('[data-va-print="'+consegnaId+'"]');if(pulsante)pulsante.click();else toast('Verbale disponibile in Vestiario assegnato',true)}}catch(e){toast(e.message,true);b.disabled=false}
  };

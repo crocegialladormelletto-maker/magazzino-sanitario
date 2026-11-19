@@ -212,12 +212,21 @@ $('#loginForm').addEventListener('submit',async e=>{
 $('#activateBtn').addEventListener('click',async()=>{const pw=$('#loginPassword').value;if(!pw||pw.length<8){$('#loginMsg').textContent='Per il primo accesso inserisci una password di almeno 8 caratteri.';return}$('#loginMsg').textContent='Attivazione account in corso…';const {data,error}=await sb.auth.signUp({email:RESPONSABILE_EMAIL,password:pw,options:{emailRedirectTo:location.href.split('#')[0].split('?')[0]}});if(error){$('#loginMsg').textContent=error.message||'Impossibile attivare l’account.';return}if(data.session){$('#loginMsg').textContent='Account attivato. Accesso in corso…';boot()}else{$('#loginMsg').textContent='Controlla la casella email del Magazzino Sanitario e conferma l’attivazione. Dopo la conferma torna su questa pagina e accedi.';}});
 $('#logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
 
+async function magReadAll(queryFactory, batchSize=500){
+  const rows=[];
+  for(let from=0;from<100000;from+=batchSize){
+    const page=await safe(queryFactory().range(from,from+batchSize-1));
+    rows.push(...page);
+    if(page.length<batchSize)return rows;
+  }
+  throw new Error('Elenco magazzino troppo grande: caricamento incompleto');
+}
 async function loadBase(){
  const [categorie,articoli,ubicazioni,lotti]=await Promise.all([
    safe(sb.from('mag_categorie').select('*').order('nome')),
    safe(sb.from('mag_articoli').select('*,mag_categorie(nome)').order('nome')),
    safe(sb.from('mag_ubicazioni').select('*').eq('attiva',true).order('ordinamento')),
-   safe(sb.from('mag_lotti').select('*,mag_articoli(codice,nome,unita_misura)').order('data_scadenza',{ascending:true,nullsFirst:false}))
+   magReadAll(()=>sb.from('mag_lotti').select('*,mag_articoli(codice,nome,unita_misura)').order('id',{ascending:true}))
  ]); cache={categorie,articoli,ubicazioni,lotti};
 }
 async function showPage(id){if(id==='vestiario'&&currentPage!=='vestiario'){vestiarioMostraGiacenze=false;vestiarioMostraRiordino=false;vestiarioMostraAssegnazioni=false;vestiarioMostraStorico=false;vestiarioMostraModulo=false;vestiarioMostraCensimenti=false;}currentPage=id;$$('.page').forEach(x=>x.classList.add('hidden'));$('#page-'+id).classList.remove('hidden');$$('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));try{await ({dashboard:renderDashboard,articoli:renderArticoli,categorie:renderCategorie,lotti:renderLotti,movimenti:renderMovimenti,scadenze:renderScadenze,dotazioni:renderDotazioni,inventario:renderInventario,riordino:renderRiordino,vestiario:renderVestiario,impostazioni:renderImpostazioni}[id]||renderDashboard)()}catch(e){console.error(e);toast(e.message||'Errore',true)}}
@@ -573,7 +582,7 @@ async function quickMovementModal(tipo){
   const locOptions=(selected='')=>cache.ubicazioni.map(u=>`<option value="${u.codice}" ${u.codice===selected?'selected':''}>${esc(u.nome)}</option>`).join('');
   let inventory=[];
   if(tipo!=='CARICO'){
-    inventory=await safe(sb.from('mag_inventario').select('*').gt('quantita',0));
+    inventory=await magReadAll(()=>sb.from('mag_inventario').select('*').gt('quantita',0).order('lotto_id',{ascending:true}));
   }
   const qtyByLot={};
   inventory.forEach(x=>{qtyByLot[x.lotto_id]=(qtyByLot[x.lotto_id]||0)+Number(x.quantita||0)});
@@ -621,7 +630,7 @@ async function quickMovementModal(tipo){
   if(tipo==='SCARICO'){
     const search=m.querySelector('#scaricoRicerca');
     const select=m.querySelector('#scaricoLotto');
-    const original=availableLots.map(l=>({id:l.id, name:(l.mag_articoli?.nome||''), code:(l.mag_articoli?.codice||''),lot:l.numero_lotto||'',available:qtyByLot[l.id]||0}));
+    const original=availableLots.map(l=>({id:l.id, name:(l.mag_articoli?.nome||cache.articoli.find(a=>String(a.id)===String(l.articolo_id))?.nome||''), code:(l.mag_articoli?.codice||cache.articoli.find(a=>String(a.id)===String(l.articolo_id))?.codice||''),lot:l.numero_lotto||'',available:qtyByLot[l.id]||0}));
     search.addEventListener('input',()=>{
       const q=search.value.trim().toLocaleLowerCase('it');
       const hits=original.filter(x=>(x.name+' '+x.code+' '+x.lot).toLocaleLowerCase('it').includes(q));

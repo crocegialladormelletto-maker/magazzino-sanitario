@@ -1132,7 +1132,7 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
  ${vestiarioMostraModulo?`<div class="panel"><h3>Registra movimento</h3>
  <div class="grid-2">
  <label>Operazione<select id="vesTipo"><option value="CARICO">Carico</option><option value="CONSEGNA">Consegna</option><option value="RESTITUZIONE">Restituzione</option></select></label>
- <label>Articolo<select id="vesArt"><option>Giacca</option><option>Pantalone</option><option>T-Shirt</option></select></label>
+ <label>Articolo<select id="vesArt"><option>Giacca</option><option>Pantalone</option><option>T-Shirt</option><option>Felpa</option></select></label>
  <label>Taglia<select id="vesTag"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>4XL</option></select></label>
  <label>Stato del capo<select id="vesCond"><option>Nuovo</option><option>Usato idoneo</option><option>Da lavare</option><option>Da riparare</option><option>Da dismettere</option></select></label>
  <label>Quantità<input type="number" id="vesQty" min="1" step="1" value="1"></label><label>Quantità minima (per carico)<input type="number" id="vesMinima" min="0" step="1" placeholder="Es. 3"></label>
@@ -1144,7 +1144,7 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
 <div class="panel"><h3>Inserisci taglia senza giacenza</h3>
 <p class="hint">Crea una taglia con quantità disponibile 0 e imposta la scorta minima. Non viene registrato alcun movimento di carico.</p>
 <div class="grid-2">
-<label>Articolo<select id="vesZeroArt"><option>Giacca</option><option>Pantalone</option><option>T-Shirt</option></select></label>
+<label>Articolo<select id="vesZeroArt"><option>Giacca</option><option>Pantalone</option><option>T-Shirt</option><option>Felpa</option></select></label>
 <label>Taglia<select id="vesZeroTag"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>4XL</option></select></label>
 <label>Stato<select id="vesZeroCond"><option>Nuovo</option><option>Usato idoneo</option><option>Da lavare</option><option>Da riparare</option><option>Da dismettere</option></select></label>
 <label>Scorta minima<input id="vesZeroMin" type="number" min="0" step="1" value="1"></label>
@@ -1156,7 +1156,7 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
 <label>Badge personale *<select id="vaPerson">${opzioniPersonaleVest}</select><input id="vaBadge" placeholder="Badge del gestionale principale" readonly></label>
 <label>Nominativo *<input id="vaNome" placeholder="Nome e cognome" readonly></label>
 <label>Inquadramento<select id="vaTipo"><option>Volontario</option><option>Dipendente</option></select></label>
-<label>Articolo<select id="vaArt"><option>Giacca</option><option>Pantalone</option><option>T-Shirt</option></select></label>
+<label>Articolo<select id="vaArt"><option>Giacca</option><option>Pantalone</option><option>T-Shirt</option><option>Felpa</option></select></label>
 <label>Taglia<select id="vaTag"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>4XL</option></select></label>
 <label>Stato<select id="vaCond"><option>Nuovo</option><option>Usato idoneo</option><option>Da lavare</option><option>Da riparare</option><option>Da dismettere</option></select></label>
 <label>Quantità<input id="vaQty" type="number" min="1" step="1" value="1"></label>

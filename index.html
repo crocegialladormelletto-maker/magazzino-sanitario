@@ -317,6 +317,15 @@ async function renderArticoli(){
  await loadBase();
  const p=$('#page-articoli');
  const warehouseArticles=await safe(sb.from('mag_articoli').select('*,mag_categorie(nome)').eq('solo_dotazione_ambulanze',false).order('nome'));
+ const inventory=await magReadAll(()=>sb.from('mag_inventario').select('*').order('lotto_id',{ascending:true}).order('ubicazione_codice',{ascending:true}));
+ const lotArticle=new Map(cache.lotti.map(l=>[String(l.id),String(l.articolo_id)]));
+ const stockByArticle=new Map();
+ inventory.filter(x=>x.ubicazione_codice==='MAG_CENTRALE'||x.ubicazione==='Magazzino centrale').forEach(x=>{
+   const id=lotArticle.get(String(x.lotto_id));
+   if(id)stockByArticle.set(id,(stockByArticle.get(id)||0)+Number(x.quantita||0));
+ });
+ const stock=a=>stockByArticle.get(String(a.id))||0;
+ const stockTag=a=>'<span class="tag '+(stock(a)<=0?'red':stock(a)<Number(a.scorta_minima||0)?'orange':'green')+'">'+fmt(stock(a))+'</span>';
  // Mostra esclusivamente il catalogo delle scorte in sede; le dotazioni dei mezzi restano separate.
  let selectedCategory=null;
  const activeCats=cache.categorie.filter(c=>c.attiva);
@@ -352,8 +361,8 @@ async function renderArticoli(){
      return;
    }
    const data=filtered();
-   const rows=data.map(a=>`<tr><td>${esc(a.codice)}</td><td><strong>${esc(a.nome)}</strong></td><td>${esc(a.mag_categorie?.nome||'—')}</td><td>${esc(a.unita_misura)}</td><td>${fmt(a.scorta_minima)}</td><td>${esc(a.fornitore||'')}</td><td>${a.attivo?'<span class="tag green">Attivo</span>':'<span class="tag">Disattivo</span>'}</td><td><div class="actions"><button class="btn small ghost" data-edit="${a.id}">Modifica</button><button class="btn small danger" data-del-art="${a.id}">Elimina definitivamente</button></div></td></tr>`).join('');
-   box.innerHTML=table(['Codice','Articolo','Categoria','U.M.','Scorta min.','Fornitore','Stato','Azioni'],rows);
+   const rows=data.map(a=>`<tr><td>${esc(a.codice)}</td><td><strong>${esc(a.nome)}</strong></td><td>${esc(a.mag_categorie?.nome||'—')}</td><td>${esc(a.unita_misura)}</td><td>${stockTag(a)}</td><td>${fmt(a.scorta_minima)}</td><td>${esc(a.fornitore||'')}</td><td>${a.attivo?'<span class="tag green">Attivo</span>':'<span class="tag">Disattivo</span>'}</td><td><div class="actions"><button class="btn small ghost" data-edit="${a.id}">Modifica</button><button class="btn small danger" data-del-art="${a.id}">Elimina definitivamente</button></div></td></tr>`).join('');
+   box.innerHTML=table(['Codice','Articolo','Categoria','U.M.','Giacenza in sede','Scorta min.','Fornitore','Stato','Azioni'],rows);
    box.classList.remove('article-table-hidden');
    $('#artCount').textContent=`${data.length} articolo/i visualizzati`;
  };
@@ -371,7 +380,7 @@ async function renderArticoli(){
  $('#csvArt').onclick=()=>{
    if(!selectedCategory){toast('Seleziona prima una categoria',true);return}
    const data=filtered();
-   csv('articoli.csv',['Codice','Nome','Categoria','U.M.','Scorta minima','Fornitore'],data.map(a=>[a.codice,a.nome,a.mag_categorie?.nome||'',a.unita_misura,a.scorta_minima,a.fornitore||'']));
+   csv('articoli.csv',['Codice','Nome','Categoria','U.M.','Giacenza in sede','Scorta minima','Fornitore'],data.map(a=>[a.codice,a.nome,a.mag_categorie?.nome||'',a.unita_misura,stock(a),a.scorta_minima,a.fornitore||'']));
  };
  p.onclick=async e=>{
    const eb=e.target.closest('[data-edit]');

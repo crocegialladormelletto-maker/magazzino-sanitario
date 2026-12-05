@@ -362,7 +362,7 @@ async function renderArticoli(){
    }
    const data=filtered();
    const rows=data.map(a=>`<tr><td>${esc(a.codice)}</td><td><strong>${esc(a.nome)}</strong></td><td>${esc(a.mag_categorie?.nome||'—')}</td><td>${esc(a.unita_misura)}</td><td>${stockTag(a)}</td><td>${fmt(a.scorta_minima)}</td><td>${esc(a.fornitore||'')}</td><td>${a.attivo?'<span class="tag green">Attivo</span>':'<span class="tag">Disattivo</span>'}</td><td><div class="actions"><button class="btn small ghost" data-edit="${a.id}">Modifica</button><button class="btn small danger" data-del-art="${a.id}">Elimina definitivamente</button></div></td></tr>`).join('');
-   box.innerHTML=table(['Codice','Articolo','Categoria','U.M.','Giacenza in sede','Scorta min.','Fornitore','Stato','Azioni'],rows);
+   box.innerHTML=table(['Codice','Articolo','Categoria','U.M.','Giacenza in magazzino','Scorta min.','Fornitore','Stato','Azioni'],rows);
    box.classList.remove('article-table-hidden');
    $('#artCount').textContent=`${data.length} articolo/i visualizzati`;
  };
@@ -380,7 +380,7 @@ async function renderArticoli(){
  $('#csvArt').onclick=()=>{
    if(!selectedCategory){toast('Seleziona prima una categoria',true);return}
    const data=filtered();
-   csv('articoli.csv',['Codice','Nome','Categoria','U.M.','Giacenza in sede','Scorta minima','Fornitore'],data.map(a=>[a.codice,a.nome,a.mag_categorie?.nome||'',a.unita_misura,stock(a),a.scorta_minima,a.fornitore||'']));
+   csv('articoli.csv',['Codice','Nome','Categoria','U.M.','Giacenza in magazzino','Scorta minima','Fornitore'],data.map(a=>[a.codice,a.nome,a.mag_categorie?.nome||'',a.unita_misura,stock(a),a.scorta_minima,a.fornitore||'']));
  };
  p.onclick=async e=>{
    const eb=e.target.closest('[data-edit]');

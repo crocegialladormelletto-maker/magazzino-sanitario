@@ -313,7 +313,7 @@ async function renderDashboard(){
  };
 }
 
-async function renderArticoli(){
+async function renderArticoli(view={}){
  await loadBase();
  const p=$('#page-articoli');
  const warehouseArticles=await safe(sb.from('mag_articoli').select('*,mag_categorie(nome)').eq('solo_dotazione_ambulanze',false).order('nome'));
@@ -327,7 +327,7 @@ async function renderArticoli(){
  const stock=a=>stockByArticle.get(String(a.id))||0;
  const stockTag=a=>'<span class="tag '+(stock(a)<=0?'red':stock(a)<Number(a.scorta_minima||0)?'orange':'green')+'">'+fmt(stock(a))+'</span>';
  // Mostra esclusivamente il catalogo delle scorte in sede; le dotazioni dei mezzi restano separate.
- let selectedCategory=null;
+ let selectedCategory=view.category||null;
  const activeCats=cache.categorie.filter(c=>c.attiva);
  const catButtons=activeCats.map((c,i)=>`<button type="button" class="category-filter cat-${i%12}" data-cat="${c.id}">${esc(c.nome)}</button>`).join('');
  p.innerHTML=pageHead('Articoli','<button class="btn primary" id="newArt">+ Nuovo articolo</button><button class="btn ghost" id="csvArt">CSV</button>')+
@@ -361,11 +361,13 @@ async function renderArticoli(){
      return;
    }
    const data=filtered();
-   const rows=data.map(a=>`<tr><td>${esc(a.codice)}</td><td><strong>${esc(a.nome)}</strong></td><td>${esc(a.mag_categorie?.nome||'—')}</td><td>${esc(a.unita_misura)}</td><td>${stockTag(a)}</td><td>${fmt(a.scorta_minima)}</td><td>${esc(a.fornitore||'')}</td><td>${a.attivo?'<span class="tag green">Attivo</span>':'<span class="tag">Disattivo</span>'}</td><td><div class="actions"><button class="btn small ghost" data-edit="${a.id}">Modifica</button><button class="btn small danger" data-del-art="${a.id}">Elimina definitivamente</button></div></td></tr>`).join('');
+   const rows=data.map(a=>`<tr><td>${esc(a.codice)}</td><td><strong>${esc(a.nome)}</strong></td><td>${esc(a.mag_categorie?.nome||'—')}</td><td>${esc(a.unita_misura)}</td><td>${stockTag(a)}</td><td>${fmt(a.scorta_minima)}</td><td>${esc(a.fornitore||'')}</td><td>${a.attivo?'<span class="tag green">Attivo</span>':'<span class="tag">Disattivo</span>'}</td><td><div class="actions"><button class="btn small ghost" data-edit="${a.id}">Modifica</button><button type="button" class="btn small ghost" data-fix-art="${a.id}">Correggi quantità</button><button class="btn small danger" data-del-art="${a.id}">Elimina definitivamente</button></div></td></tr>`).join('');
    box.innerHTML=table(['Codice','Articolo','Categoria','U.M.','Giacenza in magazzino','Scorta min.','Fornitore','Stato','Azioni'],rows);
    box.classList.remove('article-table-hidden');
    $('#artCount').textContent=`${data.length} articolo/i visualizzati`;
  };
+ $('#artSearch').value=view.search||'';
+ p.querySelectorAll('.category-filter').forEach(x=>x.classList.toggle('active',x.dataset.cat===selectedCategory));
  draw();
 
  $('#artSearch').addEventListener('input',()=>{ if(selectedCategory)draw(); });
@@ -383,6 +385,22 @@ async function renderArticoli(){
    csv('articoli.csv',['Codice','Nome','Categoria','U.M.','Giacenza in magazzino','Scorta minima','Fornitore'],data.map(a=>[a.codice,a.nome,a.mag_categorie?.nome||'',a.unita_misura,stock(a),a.scorta_minima,a.fornitore||'']));
  };
  p.onclick=async e=>{
+   const fix=e.target.closest('[data-fix-art]');
+   if(fix){
+     const article=warehouseArticles.find(a=>String(a.id)===fix.dataset.fixArt);
+     if(!article)return;
+     const refresh=()=>renderArticoli({category:selectedCategory,search:$('#artSearch').value});
+     try{
+       const lots=await safe(sb.from('mag_lotti').select('id,numero_lotto,data_scadenza').eq('articolo_id',article.id));
+       const ids=new Set(lots.map(l=>String(l.id)));
+       const rows=(await magReadAll(()=>sb.from('mag_inventario').select('*').eq('ubicazione_codice','MAG_CENTRALE').order('lotto_id',{ascending:true}))).filter(x=>ids.has(String(x.lotto_id)));
+       if(!rows.length){toast('Nessuna giacenza registrata per questo articolo nel magazzino centrale. Usa Carico materiale per un nuovo lotto.',true);return;}
+       if(rows.length===1){correctInventoryQuantity(rows[0],refresh);return;}
+       const picker=modal(`<h3>Seleziona lotto da correggere</h3><p><strong>${esc(article.nome)}</strong></p><form class="stack" id="fixArticleLot"><label>Lotto in magazzino<select name="lot" required><option value="">Seleziona lotto…</option>${rows.map((x,i)=>`<option value="${i}">Lotto ${esc(x.numero_lotto||'—')} · scad. ${dateIt(x.data_scadenza)} · quantità ${fmt(x.quantita)}</option>`).join('')}</select></label><div class="modal-foot"><button type="button" class="btn ghost" data-close>Annulla</button><button type="submit" class="btn primary">Continua</button></div></form>`);
+       picker.querySelector('form').onsubmit=ev=>{ev.preventDefault();const value=new FormData(ev.target).get('lot');if(value==='')return;const item=rows[Number(value)];if(!item)return;picker.remove();correctInventoryQuantity(item,refresh)};
+     }catch(err){toast(err.message||'Impossibile caricare i lotti',true)}
+     return;
+   }
    const eb=e.target.closest('[data-edit]');
    if(eb){articleModal(cache.articoli.find(x=>x.id===eb.dataset.edit));return}
    const db=e.target.closest('[data-del-art]');
@@ -902,7 +920,7 @@ async function renderInventario(){
  };
 }
 
-async function correctInventoryQuantity(item){
+async function correctInventoryQuantity(item,onSaved=renderInventario){
  if(!item||!item.lotto_id){toast('Lotto non identificato: impossibile correggere la quantità.',true);return;}
  const previous=Number(item.quantita||0);
  const loc=item.ubicazione_codice||'MAG_CENTRALE';
@@ -932,7 +950,7 @@ async function correctInventoryQuantity(item){
    if(!confirm(`Confermi la correzione da ${current} a ${next} ${item.unita_misura||''}?\\nLa variazione sarà registrata nello storico.`))return;
    const args={p_tipo:delta>0?'RETTIFICA_POSITIVA':'RETTIFICA_NEGATIVA',p_lotto_id:item.lotto_id,p_quantita:Math.abs(delta),p_da_ubicazione:delta<0?loc:null,p_a_ubicazione:delta>0?loc:null,p_causale:`Correzione quantità inserita errata: ${current} → ${next}. Motivo: ${motivo}`};
    await safe(sb.rpc('mag_registra_movimento',args));
-   dialog.remove();toast('Quantità corretta e rettifica registrata.');await renderInventario();
+   dialog.remove();toast('Quantità corretta e rettifica registrata.');await onSaved();
   }catch(err){toast(err.message||'Impossibile correggere la quantità',true);}
   finally{button.disabled=false;}
  };

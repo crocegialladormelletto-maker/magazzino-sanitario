@@ -612,12 +612,12 @@ async function quickMovementModal(tipo){
     const lotOptions=availableLots.map(l=>`<option value="${l.id}">${esc(l.mag_articoli?.codice||'')} — ${esc(l.mag_articoli?.nome||'')} | lotto ${esc(l.numero_lotto||'—')} | disponibile ${fmt(qtyByLot[l.id]||0)}</option>`).join('');
     const noStock=!availableLots.length?'<option value="">Nessun materiale disponibile</option>':'<option value="">Seleziona…</option>';
     if(tipo==='SCARICO'){
-      campi=`<label style="grid-column:1/-1">Cerca articolo per nome o codice<input type="search" id="scaricoRicerca" autocomplete="off" placeholder="Es. garze, GAR-STE, guanti…"></label><label>Articolo / lotto<select id="scaricoLotto" name="lotto" required ${!availableLots.length?'disabled':''}>${noStock}${lotOptions}</select></label>
+      campi=`<div style="grid-column:1/-1"><label for="scaricoRicerca">Cerca e seleziona articolo / lotto</label><input type="search" id="scaricoRicerca" autocomplete="off" aria-expanded="false" aria-controls="lotSearchResults" placeholder="Es. garze, GAR-STE, guanti…"><div id="lotSearchResults" class="hidden" style="max-height:240px;overflow:auto;border:1px solid #b9c8d8;border-radius:10px;margin-top:4px;background:white"></div></div><label>Articolo / lotto<select id="scaricoLotto" name="lotto" required ${!availableLots.length?'disabled':''}>${noStock}${lotOptions}</select></label>
       <label>Quantità<input name="quantita" type="number" min="1" step="1" required></label>
       <label>Origine<select name="origine" required>${locOptions('MAG_CENTRALE')}</select></label>
       <label>Causale<input name="causale" placeholder="Es. consumo, utilizzo, materiale prelevato"></label>`;
     }else{
-      campi=`<label>Articolo / lotto<select name="lotto" required ${!availableLots.length?'disabled':''}>${noStock}${lotOptions}</select></label>
+      campi=`<div style="grid-column:1/-1"><label for="scaricoRicerca">Cerca e seleziona articolo / lotto</label><input type="search" id="scaricoRicerca" autocomplete="off" aria-expanded="false" aria-controls="lotSearchResults" placeholder="Es. garze, GAR-STE, guanti…"><div id="lotSearchResults" class="hidden" style="max-height:240px;overflow:auto;border:1px solid #b9c8d8;border-radius:10px;margin-top:4px;background:white"></div></div><label>Articolo / lotto<select name="lotto" required ${!availableLots.length?'disabled':''}>${noStock}${lotOptions}</select></label>
       <label>Quantità<input name="quantita" type="number" min="1" step="1" required></label>
       <label>Origine<select name="origine" required>${locOptions('MAG_CENTRALE')}</select></label>
       <label>Destinazione<select name="destinazione" required><option value="">Seleziona…</option>${locOptions()}</select></label>
@@ -627,17 +627,29 @@ async function quickMovementModal(tipo){
 
   const m=modal(`<h3>${cfg.titolo}</h3><p class="hint">${cfg.testo}</p><form id="quickMovForm" class="grid-2">${campi}<div class="modal-foot" style="grid-column:1/-1"><button type="button" class="btn ghost" data-close>Annulla</button><button class="btn ${cfg.classe}" type="submit">Conferma ${cfg.titolo.toLowerCase()}</button></div></form>`);
 
-  if(tipo==='SCARICO'){
+  if(tipo!=='CARICO'){
     const search=m.querySelector('#scaricoRicerca');
-    const select=m.querySelector('#scaricoLotto');
-    const original=availableLots.map(l=>({id:l.id, name:(l.mag_articoli?.nome||cache.articoli.find(a=>String(a.id)===String(l.articolo_id))?.nome||''), code:(l.mag_articoli?.codice||cache.articoli.find(a=>String(a.id)===String(l.articolo_id))?.codice||''),lot:l.numero_lotto||'',available:qtyByLot[l.id]||0}));
-    search.addEventListener('input',()=>{
+    const select=m.querySelector('[name="lotto"]');
+    const results=m.querySelector('#lotSearchResults');
+    const quantity=m.querySelector('[name="quantita"]');
+    const original=availableLots.map(l=>({id:String(l.id),name:l.mag_articoli?.nome||cache.articoli.find(a=>String(a.id)===String(l.articolo_id))?.nome||'',code:l.mag_articoli?.codice||cache.articoli.find(a=>String(a.id)===String(l.articolo_id))?.codice||'',lot:l.numero_lotto||'',available:qtyByLot[l.id]||0}));
+    const label=x=>x.code+' — '+x.name+' | lotto '+(x.lot||'—')+' | disponibile '+fmt(x.available);
+    const close=()=>{results.classList.add('hidden');search.setAttribute('aria-expanded','false')};
+    const choose=x=>{select.value=x.id;search.value=label(x);close();quantity.focus()};
+    const show=()=>{
       const q=search.value.trim().toLocaleLowerCase('it');
       const hits=original.filter(x=>(x.name+' '+x.code+' '+x.lot).toLocaleLowerCase('it').includes(q));
-      const previous=select.value;
-      select.innerHTML='<option value="">'+(hits.length?'Seleziona articolo…':'Nessun articolo trovato')+'</option>'+hits.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.code)+' — '+esc(x.name)+' | lotto '+esc(x.lot||'—')+' | disponibile '+fmt(x.available)+'</option>').join('');
-      if(hits.some(x=>x.id===previous))select.value=previous;
-    });
+      results.replaceChildren();
+      if(!hits.length){const msg=document.createElement('div');msg.className='hint';msg.style.padding='10px';msg.textContent='Nessun articolo trovato';results.append(msg)}
+      hits.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=label(x);b.style.cssText='display:block;width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid #dbe2ea;background:white;color:#1f2937;cursor:pointer';b.addEventListener('click',()=>choose(x));results.append(b)});
+      results.classList.remove('hidden');search.setAttribute('aria-expanded','true');
+    };
+    search.addEventListener('input',()=>{select.value='';show()});
+    search.addEventListener('focus',()=>{if(!select.value)show()});
+    search.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowDown'){e.preventDefault();if(results.classList.contains('hidden'))show();results.querySelector('button')?.focus()}else if(e.key==='Enter'&&!results.classList.contains('hidden')){e.preventDefault();results.querySelector('button')?.click()}});
+    results.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();search.focus();close()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const next=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling;if(next?.tagName==='BUTTON')next.focus();else if(e.key==='ArrowUp')search.focus()}});
+    m.addEventListener('focusout',e=>{if(e.relatedTarget!==search&&!results.contains(e.relatedTarget))close()});
+    select.addEventListener('change',()=>{const x=original.find(x=>x.id===select.value);search.value=x?label(x):'';close()});
   }
   if(tipo==='CARICO'){
     const artSel=m.querySelector('#caricoArticolo');

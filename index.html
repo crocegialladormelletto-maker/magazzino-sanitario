@@ -1261,8 +1261,7 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
   const w=window.open('','_blank');if(!w){toast('Consenti i popup per la stampa',true);return}
   const logo='https://primary.jwwb.nl/public/s/b/j/temp-jdsqfuxejozahvwvidxb/logo-ridimensionato-no-sfondo-high.png?enable=upscale&enable-io=true&height=240';
   const rows=stock.map(x=>'<tr><td>'+esc(x.articolo)+'</td><td>'+esc(x.taglia)+'</td><td>'+esc(x.condizione)+'</td><td>'+esc(x.quantita)+'</td><td>'+esc(x.minima)+'</td></tr>').join('');
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Inventario vestiario</title><style>@page{size:A4;margin:15mm}body{font:13px Arial;color:#12375d}img{height:64px;float:right}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #aaa;padding:7px;text-align:left}th{background:#edf2f7}</style></head><body><img src="'+logo+'"><h1>Croce Gialla Emergenza ODV</h1><h2>Inventario vestiario</h2><p>Data '+new Date().toLocaleDateString('it-IT')+'</p><table><tr><th>Articolo</th><th>Taglia</th><th>Stato</th><th>Giacenza</th><th>Scorta minima</th></tr>'+rows+'</table><p style="margin-top:35px">Firma responsabile __________________________________</p></body></html>
-<!-- Pubblicazione rettifica giacenze: nuova esecuzione -->');w.document.close();w.focus();w.addEventListener('load',()=>w.print(),{once:true});
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Inventario vestiario</title><style>@page{size:A4;margin:15mm}body{font:13px Arial;color:#12375d}img{height:64px;float:right}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #aaa;padding:7px;text-align:left}th{background:#edf2f7}</style></head><body><img src="'+logo+'"><h1>Croce Gialla Emergenza ODV</h1><h2>Inventario vestiario</h2><p>Data '+new Date().toLocaleDateString('it-IT')+'</p><table><tr><th>Articolo</th><th>Taglia</th><th>Stato</th><th>Giacenza</th><th>Scorta minima</th></tr>'+rows+'</table><p style="margin-top:35px">Firma responsabile __________________________________</p></body></html>');w.document.close();w.focus();w.addEventListener('load',()=>w.print(),{once:true});
  };
  const assegnaPersonaVest=(selectId,nomeId,badgeId,tipoId)=>{
   const el=$('#'+selectId);if(!el)return;
@@ -1477,3 +1476,4 @@ sb.auth.onAuthStateChange(()=>{});boot();
 </script>
 </body>
 </html>
+<!-- Ripubblicazione con script verificato -->

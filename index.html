@@ -221,7 +221,7 @@ try {
 
 const SUPABASE_URL='https://ihottewckpwpwqzpxusl.supabase.co';
 const SUPABASE_KEY='sb_publishable_K7aTp6hLR_Pcpn7UGvArLg_DEgBjlH4';
-const sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:'cge-nexus-stock-auth-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 
 const RESPONSABILE_EMAIL='magazzinosanitario@crocegiallaemergenza.it';
 const $=s=>document.querySelector(s); const $$=s=>[...document.querySelectorAll(s)];
@@ -259,7 +259,7 @@ async function boot(){
  const {data:{session:s}}=await sb.auth.getSession(); session=s;
  if(!session){$('#loginView').classList.remove('hidden');$('#appView').classList.add('hidden');return}
  const ok=await checkAuthorized();
- if(!ok){await sb.auth.signOut();$('#loginMsg').textContent='Questo account non è autorizzato al Magazzino Sanitario.';return}
+ if(!ok){$('#loginView').classList.remove('hidden');$('#appView').classList.add('hidden');$('#loginMsg').textContent='Questo account non è autorizzato al Magazzino Sanitario.';return}
  $('#loginView').classList.add('hidden');$('#appView').classList.remove('hidden');$('#userLabel').textContent=session.user.email||'Responsabile';
  await loadBase(); await showPage('dashboard');
 }
@@ -292,7 +292,7 @@ $('#loginForm').addEventListener('submit',async e=>{
  }finally{btn.disabled=false}
 });
 $('#activateBtn').addEventListener('click',async()=>{const pw=$('#loginPassword').value;if(!pw||pw.length<8){$('#loginMsg').textContent='Per il primo accesso inserisci una password di almeno 8 caratteri.';return}$('#loginMsg').textContent='Attivazione account in corso…';const {data,error}=await sb.auth.signUp({email:RESPONSABILE_EMAIL,password:pw,options:{emailRedirectTo:location.href.split('#')[0].split('?')[0]}});if(error){$('#loginMsg').textContent=error.message||'Impossibile attivare l’account.';return}if(data.session){$('#loginMsg').textContent='Account attivato. Accesso in corso…';boot()}else{$('#loginMsg').textContent='Controlla la casella email del Magazzino Sanitario e conferma l’attivazione. Dopo la conferma torna su questa pagina e accedi.';}});
-$('#logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('#logoutBtn').onclick=async()=>{await sb.auth.signOut({scope:'local'});location.reload()};
 
 async function magReadAll(queryFactory, batchSize=500){
   const rows=[];

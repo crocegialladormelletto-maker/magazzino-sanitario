@@ -82,6 +82,78 @@
 
 .ves-cens-missing{border:1px solid #edd28a;border-left:5px solid #d6a52f;background:#fffaf0;border-radius:12px;padding:16px;margin:14px 0}.ves-missing-list{display:grid;gap:7px;max-height:340px;overflow:auto}.ves-missing-row{background:white;border:1px solid #e7e0ce;border-radius:9px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ves-person-list{display:grid;gap:12px}.ves-person-card{border:1px solid #d7e3ed;background:#fff;border-radius:13px;overflow:hidden}.ves-person-head{cursor:pointer;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px;background:#f0f5fb;list-style:none}.ves-person-head::-webkit-details-marker{display:none}.ves-person-head b{display:block;color:#123b60;font-size:17px}.ves-person-head small{color:#597084}.ves-person-total{border-radius:12px;padding:8px 12px;background:#e5f6ec;font-weight:800;color:#166443}.ves-person-open{color:#37658a;font-size:12px;font-weight:700}.ves-person-detail{padding:12px 16px}.ves-person-card[open] .ves-person-head{background:#e2eef9}.ves-person-card table{min-width:590px}@media(max-width:600px){.ves-person-head{align-items:flex-start}.ves-person-total{font-size:12px}}\n</style>
+<style id="nexus-stock-refinement">
+/* Stile condiviso con NEXUS, senza duplicare le funzioni del magazzino. */
+:root{--bg:#edf3f7;--blue:#123955;--blue2:#174e77;--yellow:#ffd324;--line:#dce6ee}
+#appView .topbar{background:#102d45;border-bottom:4px solid #ffd324}
+#appView .brand{gap:10px}
+#stockMenuToggle{display:grid;place-items:center;min-width:38px;min-height:38px;padding:7px;flex-shrink:0;background:#ffffff14;border:1px solid #728da2;color:#fff;border-radius:8px;cursor:pointer}
+#stockMenuToggle:hover{background:#ffffff26}
+#stockMenuToggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+#stockMenuToggle[aria-expanded=false] svg{transform:rotate(180deg)}
+#stockMenuToggle:focus-visible,#nav .nav-btn:focus-visible,#nav summary:focus-visible{outline:2px solid #ffd324;outline-offset:2px}
+#appView .layout{grid-template-columns:clamp(240px,21vw,276px) minmax(0,1fr)}
+#appView .layout.stock-menu-closed{grid-template-columns:minmax(0,1fr)!important}
+#appView .layout.stock-menu-closed>#nav{display:none!important}
+#appView #nav{background:#0d263b;color:#e4edf4;padding:15px 12px;scrollbar-color:#466276 transparent;scrollbar-width:thin;overflow-x:hidden}
+#nav .stock-nav-caption{color:#91acbf;font-size:10px;letter-spacing:1.5px;font-weight:800;padding:3px 7px 12px}
+#appView #nav .nav-btn{width:100%;margin:1px 0;display:flex;align-items:center;gap:8px;min-height:40px;padding:9px 10px;background:transparent!important;color:#c8dbe8!important;text-align:left;border:1px solid transparent!important;border-radius:8px;font-size:13px;font-weight:600;white-space:normal;line-height:1.3;transform:none;filter:none;box-shadow:none}
+#appView #nav .nav-btn>span{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;font-size:17px;color:#a8bed0}
+#appView #nav .nav-btn[data-page=dashboard]{background:#17384f!important;font-weight:750;margin-bottom:12px}
+#appView #nav .nav-btn:hover,#appView #nav .nav-btn.active{background:#29455a!important;color:white!important}
+#appView #nav .nav-btn.active{box-shadow:inset 3px 0 0 #ffd324;font-weight:750}
+#appView #nav .nav-btn.active>span{color:#ffd324}
+#nav .stock-nav-group{border:1px solid transparent;border-radius:10px;margin-bottom:6px}
+#nav .stock-nav-group[open]{background:#132f45;border-color:#264860;padding-bottom:5px}
+#nav .stock-nav-group summary{list-style:none;padding:12px 10px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px;cursor:pointer;min-height:43px;user-select:none}
+#nav .stock-nav-group summary::-webkit-details-marker{display:none}
+#nav summary .stock-ico{font-size:18px;color:#a8bed0}
+#nav .stock-nav-group[open] summary .stock-ico{color:#ffd324}
+#nav summary .stock-chevron{margin-left:auto;transition:transform .15s}
+#nav .stock-nav-group[open] summary .stock-chevron{transform:rotate(180deg)}
+#nav .stock-nav-group.current:not([open]) summary{box-shadow:inset 3px 0 0 #ffd324;border-radius:8px;background:#203e54}
+#nav .stock-nav-items{margin:0 5px 0 13px;padding-left:7px;border-left:1px solid #355267}
+#nav .stock-nav-foot{margin:16px 5px;padding-top:12px;border-top:1px solid #31495d;font-size:11px;color:#93acbf}
+#appView .page-head{background:linear-gradient(112deg,#0d2b45,#1a4f77);border-bottom:4px solid #ffd324;padding:21px 23px;color:white;border-radius:14px;margin-bottom:17px;flex-wrap:wrap}
+#appView .page-head h2{color:#fff;font-size:26px;letter-spacing:-.55px}
+#appView .page-head .btn.secondary{border:1px solid #5b7a92;background:#17384f}
+#appView .page-head .btn.ghost{background:#e8f1f8;color:#17384f}
+#appView .stock-hero{background:linear-gradient(112deg,#0d2b45,#1a4f77);border-bottom:4px solid #ffd324;padding:21px 23px;color:white;border-radius:14px;margin-bottom:17px}
+.stock-hero small{display:block;color:#ffd324;font-size:10px;font-weight:800;letter-spacing:1px}
+.stock-hero h2{font-size:27px;line-height:1.15;letter-spacing:-.6px;margin:7px 0 6px}
+.stock-hero p{margin:0;color:#d4e5f4}
+.stock-section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 0 10px}
+.stock-section-head h3{margin:0;color:#123955;font-size:18px;letter-spacing:-.3px}.stock-section-head small{color:#607889;font-size:11px}
+.stock-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stock-kpi{padding:13px 15px;min-height:101px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:white;border:1px solid #dce6ee;border-left:4px solid #6f9fc0;border-radius:11px;color:#172e42;box-shadow:0 2px 6px #18324908}
+button.stock-kpi:hover{box-shadow:0 3px 12px #1832491c}
+.stock-kpi small{font-weight:700;color:#607889;font-size:11px}
+.stock-kpi b{font-size:26px;letter-spacing:-.8px;line-height:1.15}
+.stock-kpi span{font-size:11px;color:#607889}
+.stock-kpi.red{border-left-color:#c74751}.stock-kpi.red b{color:#a42d36}
+.stock-kpi.amber{border-left-color:#d6a440}.stock-kpi.amber b{color:#9a6515}
+.stock-kpi.green{border-left-color:#3a9676}.stock-kpi.green b{color:#226b52}
+.stock-alert-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #e6edf2}
+.stock-alert-row b{font-size:13px}.stock-alert-row small{display:block;color:#607889;font-size:11px;margin-top:3px}
+.stock-alert-body{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.stock-dot{background:#cb9b3b;width:10px;height:10px;flex-shrink:0;border-radius:50%;margin-top:5px}
+.stock-dot.red{background:#c74751}.stock-dot.blue{background:#497b9c}
+#appView .category-buttons{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}
+#appView .category-filter{min-height:37px;box-shadow:none;padding:8px 11px;background:#f7fafc!important;border:1px solid #cddce7!important;color:#31566f!important;font-size:12px;font-weight:750;border-radius:8px;flex:0 1 auto}
+#appView .category-filter.active{background:#183e5d!important;color:#fff!important;border-color:#183e5d!important;box-shadow:inset 0 -3px 0 #ffd324;outline:none}
+#appView .category-filter:hover{transform:none;filter:brightness(.97)}
+.stock-filterbar{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin:12px 0}
+.stock-filterbar label{font-size:12px;min-width:140px}.stock-filterbar label:first-child{flex:1}
+.stock-filterbar input,.stock-filterbar select{min-height:39px}
+.stock-subtle{font-size:11px;color:#607889;margin:6px 0}
+.tag.orange{background:#fff1cd;color:#8b5b13}
+#appView .table-wrap td small{display:block;color:#607889;font-size:11px;margin-top:3px}
+#page-vestiario .stock-kpis{margin-bottom:14px}
+@media(max-width:1100px){.stock-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){#appView .layout{grid-template-columns:minmax(0,1fr)}#appView #nav{display:block;position:relative;top:0;height:auto;max-height:46vh;overflow-y:auto;overflow-x:hidden}#appView .content{padding:14px}}
+@media(max-width:570px){#appView .topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:9px 10px;gap:6px}#appView .brand img{width:36px;height:36px}.brand strong{font-size:14px}.top-actions{font-size:10px;gap:5px}#stockMenuToggle{min-width:31px;min-height:31px}.stock-hero,.page-head{padding:15px!important}.stock-kpi{padding:10px;min-height:84px}.stock-kpi b{font-size:22px}.stock-alert-row{gap:5px}}
+@media print{#stockMenuToggle{display:none!important}.stock-filterbar,.stock-kpis,.stock-section-head{display:none!important}#appView .layout{grid-template-columns:minmax(0,1fr)!important}.stock-hero{display:none!important}}
+</style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
@@ -104,7 +176,7 @@
 
   <div id="appView" class="app hidden">
     <header class="topbar">
-      <div class="brand">
+      <div class="brand"><button type="button" id="stockMenuToggle" aria-controls="nav" aria-expanded="true" aria-label="Chiudi menu laterale" title="Chiudi menu laterale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
         <img src="./nexus-logo.webp" alt="Logo" />
         <div><strong>NEXUS STOCK · Magazzino</strong><span>Croce Gialla Emergenza ODV</span></div>
       </div>
@@ -158,9 +230,19 @@ const fmt=n=>Number(n||0).toLocaleString('it-IT',{maximumFractionDigits:3});
 const dateIt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('it-IT'):'—';
 let session=null; let currentPage='dashboard'; let dashboardTargetFilter=null; let cache={categorie:[],articoli:[],ubicazioni:[],lotti:[]};
 
-const navItems=[['dashboard','Dashboard','▦'],['articoli','Articoli','▤'],['categorie','Categorie','◫'],['lotti','Lotti','◷'],['movimenti','Movimenti','⇄'],['scadenze','Scadenze','!'],['dotazioni','Dotazioni ambulanze','✚'],['inventario','Inventario','▧'],['riordino','Riordino','☑'],['vestiario','Vestiario','♧'],['impostazioni','Impostazioni','⚙']];
-$('#nav').innerHTML=navItems.map(([id,l,ic])=>`<button class="nav-btn ${id==='dashboard'?'active':''}" data-page="${id}"><span>${ic}</span>${l}</button>`).join('');
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){dashboardTargetFilter=null;showPage(b.dataset.page)}});
+const stockNavGroups=[
+ {title:'Magazzino sanitario',icon:'✚',items:[['articoli','Articoli','▤'],['categorie','Categorie','◫'],['lotti','Lotti','▣'],['movimenti','Movimenti','⇄'],['scadenze','Scadenze','◷'],['dotazioni','Dotazioni ambulanze','✚'],['inventario','Inventario','▧'],['riordino','Riordino sanitario','☑']]},
+ {title:'Magazzino vestiario',icon:'♧',items:[['vestiario','Riepilogo vestiario','▦','menu'],['vestiario','Giacenze e taglie','▣','giacenze'],['vestiario','Consegne e restituzioni','⇄','movimento'],['vestiario','Vestiario assegnato','♙','assegnati'],['vestiario','Riordino vestiario','☑','riordino'],['vestiario','Censimento personale','▤','censimenti'],['vestiario','Archivio movimenti','◷','storico'],['vestiario','Stampa inventario','▧','stampa']]},
+ {title:'Gestione',icon:'⚙',items:[['impostazioni','Impostazioni','⚙']]}
+];
+const stockNavBtn=([id,label,icon,view])=>'<button type="button" class="nav-btn" data-page="'+id+'"'+(view?' data-stock-ves="'+view+'"':'')+'><span aria-hidden="true">'+icon+'</span>'+label+'</button>';
+$('#nav').innerHTML='<div class="stock-nav-caption">MAGAZZINO</div>'+stockNavBtn(['dashboard','Panoramica','⌂'])+stockNavGroups.map((g,i)=>'<details class="stock-nav-group"'+(i===0?' open':'')+'><summary><span class="stock-ico" aria-hidden="true">'+g.icon+'</span>'+g.title+'<span class="stock-chevron" aria-hidden="true">⌄</span></summary><div class="stock-nav-items">'+g.items.map(stockNavBtn).join('')+'</div></details>').join('')+'<div class="stock-nav-foot">NEXUS STOCK · Croce Gialla Emergenza</div>';
+$('#nav').addEventListener('click',async e=>{const b=e.target.closest('[data-page]');if(!b)return;dashboardTargetFilter=null;const sub=b.dataset.stockVes||null;if(sub==='stampa'){await showPage('vestiario','giacenze');if(currentPage==='vestiario'&&stockSelectedVes()==='giacenze')$('#vesPrintInventario')?.click();}else await showPage(b.dataset.page,sub);});
+$('#stockMenuToggle').onclick=()=>{const closed=$('#appView .layout').classList.toggle('stock-menu-closed'),b=$('#stockMenuToggle');const label=closed?'Riapri menu laterale':'Chiudi menu laterale';b.setAttribute('aria-expanded',String(!closed));b.setAttribute('aria-label',label);b.title=label;};
+function syncStockNav(reveal=true){const selected=currentPage==='vestiario'?stockSelectedVes():'';
+ $('#nav').querySelectorAll('.nav-btn').forEach(b=>{const active=b.dataset.page===currentPage&&(currentPage!=='vestiario'||(b.dataset.stockVes||'menu')===selected);b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('#nav').querySelectorAll('.stock-nav-group').forEach(g=>{const active=!!g.querySelector('.nav-btn.active');g.classList.toggle('current',active);if(reveal&&active)g.open=true});
+}
 
 function toast(msg,err=false){const t=$('#toast');t.textContent=msg;t.className='toast show'+(err?' error':'');setTimeout(()=>t.className='toast',2600)}
 function modal(html){const d=document.createElement('div');d.className='modal-backdrop';d.innerHTML=`<div class="modal">${html}</div>`;d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.remove()});document.body.appendChild(d);return d}
@@ -221,113 +303,111 @@ async function magReadAll(queryFactory, batchSize=500){
   }
   throw new Error('Elenco magazzino troppo grande: caricamento incompleto');
 }
+/* Calcoli in sola lettura: scadenze a giorni di calendario Europe/Rome. */
+const magToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function magDays(d,day=magToday()){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;const t=Date.parse(d+'T00:00:00Z'),b=Date.parse(day+'T00:00:00Z');return Number.isFinite(t)&&Number.isFinite(b)?Math.round((t-b)/86400000):null}
+const magExpired=(d,day)=>{const days=magDays(d,day);return days!==null&&days<0};
+const magCentral=x=>x.ubicazione_codice==='MAG_CENTRALE'||(!x.ubicazione_codice&&x.ubicazione==='Magazzino centrale');
+const magNum=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const magUsableCloth=x=>['nuovo','usato idoneo'].includes(String(x.condizione||'').trim().toLowerCase());
+const magClothLow=x=>magNum(x.minima)>0&&magNum(x.quantita)<magNum(x.minima);
+function magClothMetrics(stock,assignments){
+ const physical=stock.reduce((s,x)=>s+magNum(x.quantita),0),usable=stock.filter(magUsableCloth).reduce((s,x)=>s+magNum(x.quantita),0);
+ const low=stock.filter(x=>magUsableCloth(x)&&magClothLow(x)),tagCount=new Set(low.map(x=>JSON.stringify([x.articolo,x.taglia]))).size;
+ const assigned=assignments.reduce((s,x)=>s+Math.max(0,magNum(x.quantita_consegnata)-magNum(x.quantita_restituita)),0);
+ return {physical,usable,held:physical-usable,low,tagCount,assigned};
+}
+function magArticleTotals(articles,inventory,day=magToday()){
+ const m=new Map();inventory.filter(magCentral).forEach(x=>{const id=String(x.articolo_id||'');if(!id)return;const t=m.get(id)||{physical:0,nonExpired:0,expired:0};const qty=magNum(x.quantita);t.physical+=qty;if(magExpired(x.data_scadenza,day))t.expired+=qty;else t.nonExpired+=qty;m.set(id,t)});
+ return articles.filter(a=>!a.solo_dotazione_ambulanze).map(a=>{const t=m.get(String(a.id))||{physical:0,nonExpired:0,expired:0};return {...a,physical:Math.round(t.physical*1000)/1000,nonExpired:Math.round(t.nonExpired*1000)/1000,expired:Math.round(t.expired*1000)/1000}});
+}
+function magStockSuggestions(articles,inventory,day=magToday()){
+ return magArticleTotals(articles,inventory,day).filter(a=>a.attivo&&magNum(a.scorta_minima)>a.nonExpired).map(a=>({...a,articolo_id:a.id,giacenza_totale:a.nonExpired,quantita_suggerita:Math.max(0,Math.round((magNum(a.scorta_minima)-a.nonExpired)*1000)/1000)})).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'it'));
+}
+function magLotRows(lots,inventory){
+ const by=new Map();inventory.forEach(x=>{const id=String(x.lotto_id);if(!by.has(id))by.set(id,[]);by.get(id).push(x)});
+ return lots.map(l=>{const positions=(by.get(String(l.id))||[]).filter(x=>magNum(x.quantita)>0);return {...l,positions,qty:positions.reduce((s,x)=>s+magNum(x.quantita),0)}});
+}
+const magInvAll=()=>magReadAll(()=>sb.from('mag_inventario').select('*').order('lotto_id',{ascending:true}).order('ubicazione_codice',{ascending:true}));
+const magStockAll=()=>magReadAll(()=>sb.from('mag_vestiario').select('*').order('articolo').order('taglia').order('id'));
+function magStockHero(title,desc,eyebrow){return '<header class="stock-hero"><small>'+esc(eyebrow)+'</small><h2>'+esc(title)+'</h2><p>'+esc(desc)+'</p></header>'}
+function magStockKpi(title,value,sub,tone,go='',filter='',ves=''){
+ const content='<small>'+esc(title)+'</small><b>'+esc(fmt(value))+'</b><span>'+esc(sub)+'</span>';
+ return go?'<button type="button" class="stock-kpi '+tone+'" data-stock-go="'+go+'" data-stock-filter="'+filter+'" data-stock-ves="'+ves+'">'+content+'</button>':'<div class="stock-kpi '+tone+'">'+content+'</div>';
+}
+function magStockAlert(title,detail,tone,go,filter='',ves=''){
+ return '<div class="stock-alert-row"><div class="stock-alert-body"><i class="stock-dot '+tone+'" aria-hidden="true"></i><div><b>'+esc(title)+'</b><small>'+esc(detail)+'</small></div></div><button type="button" class="btn small ghost" data-stock-go="'+go+'" data-stock-filter="'+filter+'" data-stock-ves="'+ves+'">Apri →</button></div>';
+}
+const magLotLocations=l=>l.positions.map(x=>String(x.ubicazione||x.ubicazione_codice||'Ubicazione')+' · '+fmt(x.quantita)+' '+String(x.unita_misura||l.mag_articoli?.unita_misura||'')).join(' / ')||'Nessuna giacenza positiva';
+
 async function loadBase(){
  const [categorie,articoli,ubicazioni,lotti]=await Promise.all([
-   safe(sb.from('mag_categorie').select('*').order('nome')),
-   safe(sb.from('mag_articoli').select('*,mag_categorie(nome)').order('nome')),
-   safe(sb.from('mag_ubicazioni').select('*').eq('attiva',true).order('ordinamento')),
+   magReadAll(()=>sb.from('mag_categorie').select('*').order('nome').order('id')),
+   magReadAll(()=>sb.from('mag_articoli').select('*,mag_categorie(nome)').order('nome').order('id')),
+   magReadAll(()=>sb.from('mag_ubicazioni').select('*').eq('attiva',true).order('ordinamento').order('codice')),
    magReadAll(()=>sb.from('mag_lotti').select('*,mag_articoli(codice,nome,unita_misura)').order('id',{ascending:true}))
  ]); cache={categorie,articoli,ubicazioni,lotti};
 }
-async function showPage(id){if(id==='vestiario'&&currentPage!=='vestiario'){vestiarioMostraGiacenze=false;vestiarioMostraRiordino=false;vestiarioMostraAssegnazioni=false;vestiarioMostraStorico=false;vestiarioMostraModulo=false;vestiarioMostraCensimenti=false;}currentPage=id;$$('.page').forEach(x=>x.classList.add('hidden'));$('#page-'+id).classList.remove('hidden');$$('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));try{await ({dashboard:renderDashboard,articoli:renderArticoli,categorie:renderCategorie,lotti:renderLotti,movimenti:renderMovimenti,scadenze:renderScadenze,dotazioni:renderDotazioni,inventario:renderInventario,riordino:renderRiordino,vestiario:renderVestiario,impostazioni:renderImpostazioni}[id]||renderDashboard)()}catch(e){console.error(e);toast(e.message||'Errore',true)}}
+async function showPage(id,vesView=null,vesFilter='all'){
+ if(id==='vestiario'&&(vesView||currentPage!=='vestiario'))stockSetVesFlags(vesView||'menu',vesFilter);
+ currentPage=id;$$('.page').forEach(x=>x.classList.add('hidden'));$('#page-'+id).classList.remove('hidden');syncStockNav();
+ try{await ({dashboard:renderDashboard,articoli:renderArticoli,categorie:renderCategorie,lotti:renderLotti,movimenti:renderMovimenti,scadenze:renderScadenze,dotazioni:renderDotazioni,inventario:renderInventario,riordino:renderRiordino,vestiario:renderVestiario,impostazioni:renderImpostazioni}[id]||renderDashboard)()}catch(e){console.error(e);toast(e.message||'Errore',true)}
+}
 
 async function renderDashboard(){
- await loadBase();
- const scorteVestiario=await safe(sb.from('mag_vestiario').select('articolo,taglia,quantita,minima'));
- const allertaVestiario=scorteVestiario.filter(x=>Number(x.minima)>0&&Number(x.quantita)<Number(x.minima));
- const [inv,mov,reint,riordino]=await Promise.all([
-  safe(sb.from('mag_inventario').select('*')),
-  safe(sb.from('mag_movimenti').select('*,mag_lotti(mag_articoli(nome,codice))').order('creato_il',{ascending:false}).limit(8)),
-  safe(sb.from('mag_reintegri').select('*')),
-  safe(sb.from('mag_riordino').select('*').order('nome'))
- ]);
- const now=new Date(), d30=new Date(now);d30.setDate(now.getDate()+30);const d60=new Date(now);d60.setDate(now.getDate()+60);const d90=new Date(now);d90.setDate(now.getDate()+90);
- const exp=cache.lotti.filter(x=>x.data_scadenza);
- const expiredLots=exp.filter(x=>new Date(x.data_scadenza+'T23:59:59')<now);
- const due30=exp.filter(x=>{const z=new Date(x.data_scadenza+'T12:00:00');return z>=now&&z<=d30});
- const within=(d)=>exp.filter(x=>{const z=new Date(x.data_scadenza+'T12:00:00');return z>=now&&z<=d}).length;
- const lowRows=riordino;
- const missingRows=reint.filter(x=>Number(x.quantita_mancante)>0);
- const expired=expiredLots.length, low=lowRows.length, missing=missingRows.length;
-
- const lotLabel=l=>{
-   const art=l.mag_articoli||cache.articoli.find(a=>a.id===l.articolo_id)||{};
-   return `${esc(art.codice||'')} — ${esc(art.nome||'Articolo')} · lotto ${esc(l.numero_lotto||'—')} · ${dateIt(l.data_scadenza)}`;
- };
- const alertList=(rows,mapper,emptyText)=>{
-   if(!rows.length)return `<div style="font-weight:700">✓ ${emptyText}</div>`;
-   return `<ul>${rows.slice(0,8).map(x=>`<li>${mapper(x)}</li>`).join('')}${rows.length>8?`<li><strong>+${rows.length-8} altri</strong></li>`:''}</ul>`;
- };
-
- $('#page-dashboard').innerHTML=pageHead('Dashboard')+`<div class="panel"><button type="button" class="btn secondary" id="dashVestGiacenze">📦 Giacenze vestiario</button> <button type="button" class="btn secondary" id="dashVestRiordino">🛒 Riordino vestiario (${allertaVestiario.length})</button>${allertaVestiario.length?`<p style="font-weight:800;color:#a23c10">⚠ Scorte vestiario sotto minimo: ${allertaVestiario.map(x=>esc(x.articolo+" "+x.taglia)).join(", ")}</p>`:""}</div><div class="cards">
-  <div class="card metric kpi-blue"><div class="label">Articoli attivi</div><div class="value">${cache.articoli.filter(a=>a.attivo&&!a.solo_dotazione_ambulanze).length}</div></div>
-  <div class="card metric kpi-cyan"><div class="label">Unità complessive</div><div class="value">${fmt(inv.reduce((s,x)=>s+Number(x.quantita||0),0))}</div></div>
-  <div class="card metric kpi-orange"><div class="label">Sotto scorta</div><div class="value">${low}</div></div>
-  <div class="card metric kpi-red"><div class="label">Lotti scaduti</div><div class="value">${expired}</div></div>
-  <div class="card metric kpi-orange"><div class="label">Scadenze 30 giorni</div><div class="value">${due30.length}</div></div>
-  <div class="card metric kpi-amber"><div class="label">Scadenze 60 giorni</div><div class="value">${within(d60)}</div></div>
-  <div class="card metric kpi-violet"><div class="label">Scadenze 90 giorni</div><div class="value">${within(d90)}</div></div>
-  <div class="card metric ${missing?'kpi-alert':'kpi-green'}"><div class="label">Dotazioni da reintegrare</div><div class="value">${missing}</div></div>
- </div>
-
- <div class="dashboard-alerts">
-   <div class="dashboard-alert clickable ${low?'warn':'ok'}" data-dashboard-go="riordino" data-dashboard-filter="low-stock" tabindex="0" role="button" aria-label="Apri lista riordino">
-     <h3><span>⚠ Articoli sotto scorta</span><span class="alert-count">${low}</span></h3>
-     ${alertList(lowRows,x=>`<strong>${esc(x.codice||'')}</strong> — ${esc(x.nome||'')} · giacenza ${fmt(x.giacenza_totale)} / minimo ${fmt(x.scorta_minima)} ${esc(x.unita_misura||'')}`,'Nessun articolo sotto scorta')}
-   </div>
-
-   <div class="dashboard-alert clickable ${due30.length?'warn':'ok'}" data-dashboard-go="scadenze" data-dashboard-filter="due30" tabindex="0" role="button" aria-label="Apri scadenze entro 30 giorni">
-     <h3><span>⏳ Scadenze entro 30 giorni</span><span class="alert-count">${due30.length}</span></h3>
-     ${alertList(due30,lotLabel,'Nessun lotto in scadenza entro 30 giorni')}
-   </div>
-
-   <div class="dashboard-alert clickable ${expired?'danger':'ok'}" data-dashboard-go="scadenze" data-dashboard-filter="expired" tabindex="0" role="button" aria-label="Apri lotti scaduti">
-     <h3><span>⛔ Lotti scaduti</span><span class="alert-count">${expired}</span></h3>
-     ${alertList(expiredLots,lotLabel,'Nessun lotto scaduto')}
-   </div>
-
-   <div class="dashboard-alert clickable ${missing?'info':'ok'}" data-dashboard-go="dotazioni" data-dashboard-filter="missing" tabindex="0" role="button" aria-label="Apri dotazioni ambulanze">
-     <h3><span>🚑 Dotazioni ambulanze da reintegrare</span><span class="alert-count">${missing}</span></h3>
-     ${alertList(missingRows,x=>`<strong>${esc(x.ubicazione||'Mezzo')}</strong> — ${esc(x.codice||'')} ${esc(x.articolo||'')} · mancano <strong>${fmt(x.quantita_mancante)}</strong> ${esc(x.unita_misura||'')}`,'Nessuna dotazione da reintegrare')}
-   </div>
- </div>
-
- <div class="panel">
-   <button class="btn secondary" id="toggleRecentMoves" type="button">⇄ Movimenti recenti</button>
-   <div id="recentMovesPanel" class="hidden" style="margin-top:14px">
-    ${table(['Data','Tipo','Articolo','Quantità','Causale'],mov.map(m=>`<tr><td>${new Date(m.creato_il).toLocaleString('it-IT')}</td><td><span class="tag">${esc(m.tipo)}</span></td><td>${esc(m.mag_lotti?.mag_articoli?.codice||'')} — ${esc(m.mag_lotti?.mag_articoli?.nome||'')}</td><td>${fmt(m.quantita)}</td><td>${esc(caricoCausale(m))}</td></tr>`).join(''))}
-   </div>
- </div>`;
-
- $('#page-dashboard').querySelectorAll('[data-dashboard-go]').forEach(card=>{
-   const open=()=>{dashboardTargetFilter={page:card.dataset.dashboardGo,type:card.dataset.dashboardFilter||null};showPage(card.dataset.dashboardGo)};
-   card.addEventListener('click',open);
-   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ const p=$('#page-dashboard');p.innerHTML=magStockHero('Quadro del magazzino','Aggiornamento delle giacenze e delle scadenze…','PANORAMICA')+'<div class="panel">Caricamento in corso…</div>';
+ const day=magToday();
+ let sources;
+ try{await loadBase();sources=await Promise.all([
+  magInvAll(),magStockAll(),
+  magReadAll(()=>sb.from('mag_vestiario_assegnazioni').select('id,quantita_consegnata,quantita_restituita').order('id')),
+  magReadAll(()=>sb.from('mag_reintegri').select('*').order('ubicazione_codice').order('articolo_id')),
+  safe(sb.from('mag_movimenti').select('*,mag_lotti(mag_articoli(nome,codice))').order('creato_il',{ascending:false}).limit(8))
+ ]);}catch(e){p.innerHTML=magStockHero('Quadro del magazzino','Dati non disponibili: aggiorna prima di usare i riepiloghi.','PANORAMICA')+'<div class="panel"><p>Impossibile verificare giacenze e scadenze.</p><button class="btn ghost" id="magReloadDash">Riprova</button></div>';p.querySelector('#magReloadDash').onclick=renderDashboard;throw e}
+ const [inv,vest,assign,reint,mov]=sources,cl=magClothMetrics(vest,assign);
+ const lots=magLotRows(cache.lotti,inv),expired=lots.filter(l=>l.qty>0&&magExpired(l.data_scadenza,day)).sort((a,b)=>a.data_scadenza.localeCompare(b.data_scadenza)),due30=lots.filter(l=>l.qty>0&&magDays(l.data_scadenza,day)!==null&&magDays(l.data_scadenza,day)>=0&&magDays(l.data_scadenza,day)<=30).sort((a,b)=>a.data_scadenza.localeCompare(b.data_scadenza));
+ const low=magStockSuggestions(cache.articoli,inv,day),missing=reint.filter(x=>String(x.ubicazione_codice||'').startsWith('MEZZO_')&&magNum(x.quantita_mancante)>0);
+ const lotName=l=>[l.mag_articoli?.nome||'Articolo',l.numero_lotto?'lotto '+l.numero_lotto:'lotto senza numero'].join(' · ');
+ const group=(rows,mapper,more)=>rows.slice(0,5).map(mapper).join('')+(rows.length>5?more(rows.length-5):'');
+ const kpis1=[
+  magStockKpi('Articoli sotto scorta',low.length,'Sede · materiale non scaduto',low.length?'amber':'green','riordino','low-stock'),
+  magStockKpi('Lotti scaduti',expired.length,'Solo con giacenza positiva',expired.length?'red':'green','scadenze','expired'),
+  magStockKpi('Entro 30 giorni',due30.length,'Lotti con giacenza positiva',due30.length?'amber':'green','scadenze','due30'),
+  magStockKpi('Dotazioni da reintegrare',missing.length,'Giacenza fisica sui mezzi',missing.length?'amber':'green','dotazioni','missing')
+ ].join('');
+ const kpis2=[
+  magStockKpi('Capi idonei in sede',cl.usable,'Nuovi / usati idonei','green','vestiario','usable','giacenze'),
+  magStockKpi('Capi da gestire',cl.held,'Non conteggiati fra gli idonei',cl.held?'amber':'','vestiario','held','giacenze'),
+  magStockKpi('Capi presso personale',cl.assigned,'Consegne meno restituzioni','','vestiario','all','assegnati'),
+  magStockKpi('Taglie idonee sotto scorta',cl.tagCount,'Minimi per articolo, taglia e stato',cl.tagCount?'amber':'green','vestiario','all','riordino')
+ ].join('');
+ const alerts=
+ group(expired,l=>magStockAlert(lotName(l),magLotLocations(l)+' · scaduto '+dateIt(l.data_scadenza),'red','scadenze','expired'),n=>magStockAlert('Altri '+n+' lotti scaduti','Apri l’elenco completo','red','scadenze','expired'))+
+ group(due30,l=>magStockAlert(lotName(l),magLotLocations(l)+' · scade '+dateIt(l.data_scadenza),'amber','scadenze','due30'),n=>magStockAlert('Altri '+n+' lotti in scadenza','Apri l’elenco completo','amber','scadenze','due30'))+
+ group(low,x=>magStockAlert(x.nome,'Sede · non scaduto '+fmt(x.nonExpired)+' '+(x.unita_misura||'')+' / minimo '+fmt(x.scorta_minima),'amber','riordino','low-stock'),n=>magStockAlert('Altri '+n+' articoli sotto scorta','Apri riordino sanitario','amber','riordino','low-stock'))+
+ group(missing,x=>magStockAlert((x.ubicazione||'Mezzo')+' · '+(x.articolo||x.codice),'Mancano '+fmt(x.quantita_mancante)+' '+(x.unita_misura||'')+' rispetto al minimo fisico','blue','dotazioni','missing'),n=>magStockAlert('Altre '+n+' dotazioni','Apri dotazioni ambulanze','blue','dotazioni','missing'))+
+ group(cl.low,x=>magStockAlert(x.articolo+' · '+x.taglia+' ('+x.condizione+')','Idonei della condizione '+fmt(x.quantita)+' / minimo '+fmt(x.minima),'amber','vestiario','all','riordino'),n=>magStockAlert('Altre '+n+' soglie vestiario','Apri riordino vestiario','amber','vestiario','all','riordino'))+
+ (cl.held>0?magStockAlert('Vestiario da gestire',fmt(cl.held)+' capi esclusi dalla disponibilità idonea','amber','vestiario','held','giacenze'):'');
+ p.innerHTML=magStockHero('Quadro del magazzino','Giacenze, scadenze e reintegri da controllare. Sanitario e vestiario sempre distinti.','PANORAMICA · '+dateIt(day))+
+ '<div class="stock-section-head"><h3>Magazzino sanitario</h3><small>Criticità operative</small></div><div class="stock-kpis">'+kpis1+'</div>'+
+ '<div class="stock-section-head"><h3>Magazzino vestiario</h3><small>Disponibilità separata da assegnazioni</small></div><div class="stock-kpis">'+kpis2+'</div>'+
+ '<div class="panel"><div class="stock-section-head" style="margin:0 0 4px"><h3>Da controllare</h3><small>Apri la sezione interessata</small></div><p class="stock-subtle">Le scadenze considerano solo i lotti con giacenza positiva. Il riordino sanitario proposto considera la sede e il materiale non scaduto secondo le date registrate; non ne certifica l’idoneità all’uso. Le dotazioni dei mezzi usano i minimi fisici.</p>'+(alerts||'<p class="ok-text">Nessuna criticità rilevata nei criteri visualizzati.</p>')+'</div>'+
+ '<div class="panel"><button class="btn secondary" id="toggleRecentMoves" type="button">⇄ Movimenti recenti</button><div id="recentMovesPanel" class="hidden" style="margin-top:14px">'+table(['Data','Tipo','Articolo','Quantità','Causale'],mov.map(m=>'<tr><td>'+esc(new Date(m.creato_il).toLocaleString('it-IT'))+'</td><td><span class="tag">'+esc(m.tipo)+'</span></td><td>'+esc(m.mag_lotti?.mag_articoli?.codice||'')+' — '+esc(m.mag_lotti?.mag_articoli?.nome||'')+'</td><td>'+fmt(m.quantita)+'</td><td>'+esc(caricoCausale(m))+'</td></tr>').join(''))+'</div></div>';
+ p.querySelectorAll('[data-stock-go]').forEach(b=>b.onclick=()=>{const go=b.dataset.stockGo,filter=b.dataset.stockFilter||null;
+  if(go==='vestiario'){dashboardTargetFilter=null;showPage(go,b.dataset.stockVes||'menu',filter||'all')}
+  else {dashboardTargetFilter={page:go,type:filter};showPage(go)}
  });
- $('#dashVestGiacenze').onclick=()=>{vestiarioMostraGiacenze=true;showPage('vestiario')};
- $('#dashVestRiordino').onclick=()=>{vestiarioMostraRiordino=true;vestiarioMostraGiacenze=false;vestiarioMostraAssegnazioni=false;vestiarioMostraStorico=false;showPage('vestiario')};
- const toggle=$('#toggleRecentMoves'), box=$('#recentMovesPanel');
- if(toggle&&box)toggle.onclick=()=>{
-   const hidden=box.classList.toggle('hidden');
-   toggle.textContent=hidden?'⇄ Movimenti recenti':'▲ Nascondi movimenti recenti';
- };
+ const toggle=$('#toggleRecentMoves'),box=$('#recentMovesPanel');toggle.onclick=()=>{const hidden=box.classList.toggle('hidden');toggle.textContent=hidden?'⇄ Movimenti recenti':'▲ Nascondi movimenti recenti'};
 }
 
 async function renderArticoli(view={}){
  await loadBase();
  const p=$('#page-articoli');
- const warehouseArticles=await safe(sb.from('mag_articoli').select('*,mag_categorie(nome)').eq('solo_dotazione_ambulanze',false).order('nome'));
- const inventory=await magReadAll(()=>sb.from('mag_inventario').select('*').order('lotto_id',{ascending:true}).order('ubicazione_codice',{ascending:true}));
- const lotArticle=new Map(cache.lotti.map(l=>[String(l.id),String(l.articolo_id)]));
- const stockByArticle=new Map();
- inventory.filter(x=>x.ubicazione_codice==='MAG_CENTRALE'||x.ubicazione==='Magazzino centrale').forEach(x=>{
-   const id=lotArticle.get(String(x.lotto_id));
-   if(id)stockByArticle.set(id,(stockByArticle.get(id)||0)+Number(x.quantita||0));
- });
- const stock=a=>stockByArticle.get(String(a.id))||0;
- const stockTag=a=>'<span class="tag '+(stock(a)<=0?'red':stock(a)<Number(a.scorta_minima||0)?'orange':'green')+'">'+fmt(stock(a))+'</span>';
+ const inventory=await magInvAll(),warehouseArticles=magArticleTotals(cache.articoli,inventory,magToday());
+ const stock=a=>a.physical,stockTag=a=>'<span class="tag '+(a.nonExpired<=0?'red':a.nonExpired<magNum(a.scorta_minima)?'orange':'green')+'">'+fmt(a.nonExpired)+'</span>';
+ let stockFilter=view.stockFilter||'all';
  // Mostra esclusivamente il catalogo delle scorte in sede; le dotazioni dei mezzi restano separate.
- let selectedCategory=view.category||null;
+ let selectedCategory=view.category||'all';
  const activeCats=cache.categorie.filter(c=>c.attiva);
  const catButtons=activeCats.map((c,i)=>`<button type="button" class="category-filter cat-${i%12}" data-cat="${c.id}">${esc(c.nome)}</button>`).join('');
  p.innerHTML=pageHead('Articoli','<button class="btn primary" id="newArt">+ Nuovo articolo</button><button class="btn ghost" id="csvArt">CSV</button>')+
@@ -335,20 +415,21 @@ async function renderArticoli(view={}){
    <label style="min-width:280px">Ricerca articolo
      <input id="artSearch" type="search" placeholder="Cerca per codice, nome o fornitore…">
    </label>
-   <div class="hint" id="artCount" style="padding:0 0 11px 4px">Seleziona una categoria per visualizzare gli articoli.</div>
+   <label>Giacenze<select id="artStockFilter"><option value="all">Tutti</option><option value="low">Sotto minimo</option><option value="expired">Con quantità scaduta</option></select></label><div class="hint" id="artCount" style="padding:0 0 11px 4px"></div>
  </div>
  <div class="category-buttons">
    <button type="button" class="category-filter" data-cat="all">Tutti</button>
    ${catButtons}
  </div>
- <div id="artTable" class="article-table-hidden"></div>`;
+ <p class="stock-subtle">Giacenza fisica in sede, distinta dalla quantità non scaduta secondo le date dei lotti registrate. Scadenza assente = senza scadenza registrata.</p><div id="artTable"></div>`;
 
  const filtered=()=>{
    const q=($('#artSearch').value||'').trim().toLowerCase();
    return warehouseArticles.filter(a=>{
      const hay=`${a.codice||''} ${a.nome||''} ${a.fornitore||''}`.toLowerCase();
      const catOk=selectedCategory==='all' ? true : selectedCategory ? a.categoria_id===selectedCategory : false;
-     return catOk && (!q||hay.includes(q));
+     const stockOk=stockFilter==='low'?a.attivo&&a.nonExpired<magNum(a.scorta_minima):stockFilter==='expired'?a.expired>0:true;
+     return catOk && stockOk && (!q||hay.includes(q));
    });
  };
 
@@ -361,12 +442,12 @@ async function renderArticoli(view={}){
      return;
    }
    const data=filtered();
-   const rows=data.map(a=>`<tr><td>${esc(a.codice)}</td><td><strong>${esc(a.nome)}</strong></td><td>${esc(a.mag_categorie?.nome||'—')}</td><td>${esc(a.unita_misura)}</td><td>${stockTag(a)}</td><td>${fmt(a.scorta_minima)}</td><td>${esc(a.fornitore||'')}</td><td>${a.attivo?'<span class="tag green">Attivo</span>':'<span class="tag">Disattivo</span>'}</td><td><div class="actions"><button class="btn small ghost" data-edit="${a.id}">Modifica</button><button type="button" class="btn small ghost" data-fix-art="${a.id}">Correggi quantità</button><button class="btn small danger" data-del-art="${a.id}">Elimina definitivamente</button></div></td></tr>`).join('');
-   box.innerHTML=table(['Codice','Articolo','Categoria','U.M.','Giacenza in magazzino','Scorta min.','Fornitore','Stato','Azioni'],rows);
+   const rows=data.map(a=>`<tr><td>${esc(a.codice)}</td><td><strong>${esc(a.nome)}</strong></td><td>${esc(a.mag_categorie?.nome||'—')}</td><td>${esc(a.unita_misura)}</td><td>${fmt(stock(a))}</td><td>${stockTag(a)}</td><td>${a.expired?'<span class="tag red">'+fmt(a.expired)+'</span>':'0'}</td><td>${fmt(a.scorta_minima)}</td><td>${esc(a.fornitore||'')}</td><td>${a.attivo?'<span class="tag green">Attivo</span>':'<span class="tag">Disattivo</span>'}</td><td><div class="actions"><button class="btn small ghost" data-edit="${a.id}">Modifica</button><button type="button" class="btn small ghost" data-fix-art="${a.id}">Correggi quantità</button><button class="btn small danger" data-del-art="${a.id}">Elimina definitivamente</button></div></td></tr>`).join('');
+   box.innerHTML=table(['Codice','Articolo','Categoria','U.M.','Fisica in sede','Non scaduta','Scaduta','Scorta min.','Fornitore','Stato','Azioni'],rows);
    box.classList.remove('article-table-hidden');
    $('#artCount').textContent=`${data.length} articolo/i visualizzati`;
  };
- $('#artSearch').value=view.search||'';
+ $('#artSearch').value=view.search||'';$('#artStockFilter').value=stockFilter;$('#artStockFilter').onchange=()=>{stockFilter=$('#artStockFilter').value;draw()};
  p.querySelectorAll('.category-filter').forEach(x=>x.classList.toggle('active',x.dataset.cat===selectedCategory));
  draw();
 
@@ -382,14 +463,14 @@ async function renderArticoli(view={}){
  $('#csvArt').onclick=()=>{
    if(!selectedCategory){toast('Seleziona prima una categoria',true);return}
    const data=filtered();
-   csv('articoli.csv',['Codice','Nome','Categoria','U.M.','Giacenza in magazzino','Scorta minima','Fornitore'],data.map(a=>[a.codice,a.nome,a.mag_categorie?.nome||'',a.unita_misura,stock(a),a.scorta_minima,a.fornitore||'']));
+   csv('articoli.csv',['Codice','Nome','Categoria','U.M.','Giacenza fisica in magazzino','Scorta minima','Fornitore','Non scaduta in sede','Scaduta in sede'],data.map(a=>[a.codice,a.nome,a.mag_categorie?.nome||'',a.unita_misura,stock(a),a.scorta_minima,a.fornitore||'',a.nonExpired,a.expired]));
  };
  p.onclick=async e=>{
    const fix=e.target.closest('[data-fix-art]');
    if(fix){
      const article=warehouseArticles.find(a=>String(a.id)===fix.dataset.fixArt);
      if(!article)return;
-     const refresh=()=>renderArticoli({category:selectedCategory,search:$('#artSearch').value});
+     const refresh=()=>renderArticoli({category:selectedCategory,search:$('#artSearch').value,stockFilter});
      try{
        const lots=await safe(sb.from('mag_lotti').select('id,numero_lotto,data_scadenza').eq('articolo_id',article.id));
        const ids=new Set(lots.map(l=>String(l.id)));
@@ -467,56 +548,40 @@ function articleModal(a={},preselectedCategory=null){const m=modal(`<h3>${a.id?'
 async function renderCategorie(){await loadBase();const p=$('#page-categorie');p.innerHTML=pageHead('Categorie','<button class="btn primary" id="newCat">+ Nuova categoria</button>')+table(['Nome','Stato','Azioni'],cache.categorie.map(c=>`<tr><td><strong>${esc(c.nome)}</strong></td><td>${c.attiva?'<span class="tag green">Attiva</span>':'<span class="tag">Disattiva</span>'}</td><td><div class="actions"><button class="btn small ghost" data-catid="${c.id}">Modifica</button><button class="btn small danger" data-del-cat="${c.id}">Cancella</button></div></td></tr>`).join(''));$('#newCat').onclick=()=>catModal();p.onclick=async e=>{const eb=e.target.closest('[data-catid]');if(eb){catModal(cache.categorie.find(x=>x.id===eb.dataset.catid));return}const db=e.target.closest('[data-del-cat]');if(!db)return;const cat=cache.categorie.find(x=>x.id===db.dataset.delCat);if(!cat)return;try{const {count,error}=await sb.from('mag_articoli').select('id',{count:'exact',head:true}).eq('categoria_id',cat.id);if(error)throw error;const n=count||0;const msg=n>0?`Vuoi cancellare definitivamente la categoria "${cat.nome}"?\n\n${n} articolo/i collegato/i resteranno nel gestionale ma senza categoria.`:`Vuoi cancellare definitivamente la categoria "${cat.nome}"?`;if(!confirm(msg))return;await safe(sb.from('mag_categorie').delete().eq('id',cat.id));toast('Categoria cancellata');await renderCategorie()}catch(er){toast(er.message||'Impossibile cancellare la categoria',true)}}}
 function catModal(c={}){const m=modal(`<h3>${c.id?'Modifica':'Nuova'} categoria</h3><form id="catForm" class="stack"><label>Nome<input name="nome" required value="${esc(c.nome||'')}"></label><label>Stato<select name="attiva"><option value="true" ${c.attiva!==false?'selected':''}>Attiva</option><option value="false" ${c.attiva===false?'selected':''}>Disattiva</option></select></label><div class="modal-foot"><button type="button" class="btn ghost" data-close>Annulla</button><button class="btn primary">Salva</button></div></form>`);m.querySelector('#catForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const obj={nome:f.get('nome'),attiva:f.get('attiva')==='true'};try{if(c.id)await safe(sb.from('mag_categorie').update(obj).eq('id',c.id));else await safe(sb.from('mag_categorie').insert(obj));m.remove();toast('Categoria salvata');renderCategorie()}catch(er){toast(er.message,true)}}}
 
-async function renderLotti(){
- await loadBase();
- const p=$('#page-lotti');
- const warehouseLots=cache.lotti.filter(l=>!cache.articoli.find(a=>a.id===l.articolo_id)?.solo_dotazione_ambulanze);
- let selectedCategory=null;
- const activeCats=cache.categorie.filter(c=>c.attiva);
- const catButtons=activeCats.map((c,i)=>`<button type="button" class="category-filter cat-${i%12}" data-cat="${c.id}">${esc(c.nome)}</button>`).join('');
- p.innerHTML=pageHead('Lotti','<button class="btn primary" id="newLot">+ Nuovo lotto</button>')+
- `<div class="hint" style="margin-bottom:10px">Seleziona una categoria per visualizzare i lotti.</div>
- <div class="category-buttons">
-   <button type="button" class="category-filter" data-cat="all">Tutti</button>
-   ${catButtons}
- </div>
- <div id="lottiTable" class="article-table-hidden"></div>`;
-
- const filtered=()=>{
-   if(!selectedCategory)return [];
-   if(selectedCategory==='all')return warehouseLots;
-   return warehouseLots.filter(l=>{
-     const art=cache.articoli.find(a=>a.id===l.articolo_id);
-     return art?.categoria_id===selectedCategory;
-   });
- };
-
+async function renderLotti(){return renderStockLots(false)}
+function expiryTag(d,day=magToday()){const days=magDays(d,day);if(days===null)return '<span class="tag">Senza scadenza registrata</span>';if(days<0)return '<span class="tag red">Scaduto</span>';if(days===0)return '<span class="tag orange">Scade oggi</span>';if(days<=30)return '<span class="tag orange">'+days+' gg</span>';if(days<=90)return '<span class="tag yellow">'+days+' gg</span>';return '<span class="tag green">Regolare</span>'}
+async function renderStockLots(scadenze){
+ const page=scadenze?'scadenze':'lotti',p=$('#page-'+page),day=magToday();
+ const incoming=dashboardTargetFilter?.page===page?dashboardTargetFilter.type:null;dashboardTargetFilter=null;
+ await loadBase();const inv=await magInvAll(),articles=new Map(cache.articoli.map(a=>[String(a.id),a]));
+ const lots=magLotRows(cache.lotti,inv).filter(l=>scadenze?!!l.data_scadenza:!articles.get(String(l.articolo_id))?.solo_dotazione_ambulanze).sort((a,b)=>String(a.data_scadenza||'9999-12-31').localeCompare(String(b.data_scadenza||'9999-12-31'))||String(a.mag_articoli?.nome||'').localeCompare(String(b.mag_articoli?.nome||''),'it'));
+ let cat='all',mode=incoming||(scadenze?'stock':'all'),loc='all',query='';
+ const catButtons=cache.categorie.filter(c=>c.attiva).map(c=>'<button type="button" class="category-filter" data-cat="'+esc(c.id)+'">'+esc(c.nome)+'</button>').join('');
+ const positions=[...new Map(inv.map(x=>[x.ubicazione_codice,x.ubicazione||x.ubicazione_codice])).entries()].filter(x=>x[0]).sort((a,b)=>String(a[1]).localeCompare(String(b[1]),'it'));
+ const statuses=[['all','Tutti i lotti'],['stock','Con giacenza'],['expired','Scaduti con giacenza'],['due30','Entro 30 giorni'],['due60','Entro 60 giorni'],['due90','Entro 90 giorni'],['empty','Senza giacenza']];
+ p.innerHTML=pageHead(scadenze?'Scadenze':'Lotti',scadenze?'':'<button class="btn primary" id="newLot">+ Nuovo lotto</button>')+
+ '<p class="stock-subtle">'+(scadenze?'Scadenze in giorni di calendario. Lotti senza giacenza esclusi dalle allerte; usa il filtro apposito per lo storico.':'Giacenza e ubicazione accanto a ogni lotto, senza cambiare l’anagrafica.')+'</p>'+
+ '<div class="stock-filterbar"><label>Cerca<input type="search" id="stockLotSearch" placeholder="Codice, articolo, numero lotto…"></label><label>Ubicazione<select id="stockLotLoc"><option value="all">Tutte</option>'+positions.map(([k,label])=>'<option value="'+esc(k)+'">'+esc(label)+'</option>').join('')+'</select></label><button type="button" class="btn ghost" id="stockLotReset">Azzera filtri</button></div>'+
+ '<div class="category-buttons"><button type="button" class="category-filter active" data-cat="all">Tutte le categorie</button>'+catButtons+'</div>'+
+ '<div class="category-buttons">'+statuses.map(([id,label])=>'<button type="button" class="category-filter" data-lot-status="'+id+'">'+label+'</button>').join('')+'</div><p class="stock-subtle" id="stockLotCount"></p><div id="stockLotTable"></div>';
  const draw=()=>{
-   const box=$('#lottiTable');
-   if(!selectedCategory){
-     box.classList.add('article-table-hidden');
-     box.innerHTML='';
-     return;
-   }
-   const data=filtered();
-   const rows=data.map(l=>`<tr><td>${esc(l.mag_articoli?.codice||'')}</td><td>${esc(l.mag_articoli?.nome||'')}</td><td>${esc(l.numero_lotto||'—')}</td><td>${dateIt(l.data_scadenza)}</td><td>${expiryTag(l.data_scadenza)}</td><td><button class="btn small ghost" data-lotto="${l.id}">Modifica</button></td></tr>`).join('');
-   box.innerHTML=table(['Codice','Articolo','Lotto','Scadenza','Stato',''],rows);
-   box.classList.remove('article-table-hidden');
+  const data=lots.filter(l=>cat==='all'||String(articles.get(String(l.articolo_id))?.categoria_id)===String(cat)).filter(l=>!query||[l.mag_articoli?.codice,l.mag_articoli?.nome,l.numero_lotto].join(' ').toLowerCase().includes(query)).map(l=>{if(loc==='all')return l;const pos=l.positions.filter(x=>x.ubicazione_codice===loc);return {...l,positions:pos,qty:pos.reduce((s,x)=>s+magNum(x.quantita),0)}}).filter(l=>{
+   if(loc!=='all'&&!l.positions.length)return false;
+   if(mode==='stock')return l.qty>0;if(mode==='empty')return l.qty<=0;if(mode==='expired')return l.qty>0&&magExpired(l.data_scadenza,day);
+   if(mode.startsWith('due')){const days=magDays(l.data_scadenza,day);return l.qty>0&&days!==null&&days>=0&&days<=Number(mode.slice(3))}
+   return true;
+  });
+  const heads=['Articolo / codice','Lotto','Ubicazioni','Quantità','Scadenza','Stato'];if(!scadenze)heads.push('Azioni');
+  $('#stockLotTable').innerHTML=table(heads,data.map(l=>'<tr><td><strong>'+esc(l.mag_articoli?.nome||'—')+'</strong><small>'+esc(l.mag_articoli?.codice||'')+'</small></td><td>'+esc(l.numero_lotto||'—')+'</td><td>'+esc(magLotLocations(l))+'</td><td><strong>'+fmt(l.qty)+' '+esc(l.mag_articoli?.unita_misura||'')+'</strong></td><td>'+dateIt(l.data_scadenza)+'</td><td>'+(l.qty<=0?'<span class="tag">Senza giacenza</span>':expiryTag(l.data_scadenza,day))+'</td>'+(scadenze?'':'<td><button type="button" class="btn small ghost" data-lotto="'+esc(l.id)+'">Modifica</button></td>')+'</tr>').join(''));
+  $('#stockLotCount').textContent=data.length+' lotto/i visualizzati';p.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('active',x.dataset.cat===cat));p.querySelectorAll('[data-lot-status]').forEach(x=>x.classList.toggle('active',x.dataset.lotStatus===mode));
  };
-
- p.querySelectorAll('.category-filter').forEach(btn=>btn.addEventListener('click',()=>{
-   selectedCategory=btn.dataset.cat;
-   p.querySelectorAll('.category-filter').forEach(x=>x.classList.toggle('active',x===btn));
-   draw();
- }));
-
- $('#newLot').onclick=()=>lotModal();
- p.addEventListener('click',e=>{
-   const id=e.target.dataset.lotto;
-   if(id)lotModal(cache.lotti.find(x=>x.id===id));
- });
+ $('#stockLotSearch').oninput=e=>{query=e.target.value.trim().toLowerCase();draw()};
+ $('#stockLotLoc').onchange=e=>{loc=e.target.value;draw()};
+ $('#stockLotReset').onclick=()=>{cat='all';loc='all';mode=scadenze?'stock':'all';query='';$('#stockLotSearch').value='';$('#stockLotLoc').value='all';draw()};
+ p.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;draw()});p.querySelectorAll('[data-lot-status]').forEach(b=>b.onclick=()=>{mode=b.dataset.lotStatus;draw()});
+ if(!scadenze){$('#newLot').onclick=()=>lotModal();p.onclick=e=>{const id=e.target.closest('[data-lotto]')?.dataset.lotto;if(id)lotModal(cache.lotti.find(x=>String(x.id)===id))}}
+ draw();
 }
-function expiryTag(d){if(!d)return '<span class="tag">Senza scadenza</span>';const now=new Date(),z=new Date(d+'T23:59:59'),days=Math.ceil((z-now)/86400000);if(days<0)return '<span class="tag red">Scaduto</span>';if(days<=30)return `<span class="tag red">${days} gg</span>`;if(days<=90)return `<span class="tag yellow">${days} gg</span>`;return '<span class="tag green">Regolare</span>'}
 function lotModal(l={}){const m=modal(`<h3>${l.id?'Modifica':'Nuovo'} lotto</h3><form id="lotForm" class="grid-2"><label>Articolo<select name="articolo_id" required><option value="">Seleziona…</option>${cache.articoli.filter(a=>a.attivo).map(a=>`<option value="${a.id}" ${l.articolo_id===a.id?'selected':''}>${esc(a.codice)} — ${esc(a.nome)}</option>`).join('')}</select></label><label>Numero lotto<input name="numero_lotto" value="${esc(l.numero_lotto||'')}"></label><label>Data scadenza<input type="date" name="data_scadenza" value="${esc(l.data_scadenza||'')}"></label><label style="display:flex;align-items:center;gap:8px"> <input type="checkbox" name="senza_scadenza" style="width:auto;margin:0" ${!l.data_scadenza?'checked':''}> Senza scadenza</label><label>Note<input name="note" value="${esc(l.note||'')}"></label><div class="modal-foot" style="grid-column:1/-1"><button type="button" class="btn ghost" data-close>Annulla</button><button class="btn primary">Salva</button></div></form>`);const lf=m.querySelector('#lotForm');const ld=lf.querySelector('[name="data_scadenza"]'),lc=lf.querySelector('[name="senza_scadenza"]');const sync=()=>{ld.disabled=lc.checked;if(lc.checked)ld.value=''};lc.onchange=sync;ld.onchange=()=>{if(ld.value){lc.checked=false;sync()}};sync();m.querySelector('#lotForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const obj=Object.fromEntries(f.entries());obj.data_scadenza=obj.senza_scadenza?null:(obj.data_scadenza||null);delete obj.senza_scadenza;obj.numero_lotto=obj.numero_lotto||null;obj.note=obj.note||null;try{if(l.id)await safe(sb.from('mag_lotti').update(obj).eq('id',l.id));else await safe(sb.from('mag_lotti').insert(obj));m.remove();toast('Lotto salvato');renderLotti()}catch(er){toast(er.message,true)}}}
 
 function caricoProvenienza(m){
@@ -752,76 +817,21 @@ async function quickMovementModal(tipo){
 }
 
 
-async function renderScadenze(){
- await loadBase();
- const p=$('#page-scadenze');
- let statusFilter=(dashboardTargetFilter?.page==='scadenze')?dashboardTargetFilter.type:null;
- dashboardTargetFilter=null;
- let selectedCategory=statusFilter?'all':null;
- const activeCats=cache.categorie.filter(c=>c.attiva);
- const catButtons=activeCats.map((c,i)=>`<button type="button" class="category-filter cat-${i%12}" data-cat="${c.id}">${esc(c.nome)}</button>`).join('');
- const lots=cache.lotti.filter(x=>x.data_scadenza).sort((a,b)=>a.data_scadenza.localeCompare(b.data_scadenza));
- const viewLabel=statusFilter==='expired'?'⛔ Vista: lotti scaduti':statusFilter==='due30'?'⏳ Vista: scadenze entro 30 giorni':'';
-
- p.innerHTML=pageHead('Scadenze')+
- `${viewLabel?`<div class="notice" style="margin-bottom:12px"><strong>${viewLabel}</strong></div>`:''}
- <div class="hint" style="margin-bottom:10px">${statusFilter?'Puoi restringere ulteriormente la vista scegliendo una categoria.':'Seleziona una categoria per visualizzare le scadenze.'}</div>
- <div class="category-buttons">
-   <button type="button" class="category-filter ${selectedCategory==='all'?'active':''}" data-cat="all">Tutti</button>
-   ${catButtons}
- </div>
- <div id="scadenzeTable" class="${selectedCategory?'':'article-table-hidden'}"></div>`;
-
- const filtered=()=>{
-   let data=lots;
-   if(selectedCategory&&selectedCategory!=='all'){
-     data=data.filter(l=>{
-       const art=cache.articoli.find(a=>a.id===l.articolo_id);
-       return art?.categoria_id===selectedCategory;
-     });
-   }else if(!selectedCategory)return [];
-   const now=new Date();
-   if(statusFilter==='expired') data=data.filter(l=>new Date(l.data_scadenza+'T23:59:59')<now);
-   if(statusFilter==='due30'){
-     const d30=new Date(now);d30.setDate(now.getDate()+30);
-     data=data.filter(l=>{const z=new Date(l.data_scadenza+'T12:00:00');return z>=now&&z<=d30});
-   }
-   return data;
- };
-
- const draw=()=>{
-   const box=$('#scadenzeTable');
-   if(!selectedCategory){
-     box.classList.add('article-table-hidden');
-     box.innerHTML='';
-     return;
-   }
-   const data=filtered();
-   box.innerHTML=table(['Articolo','Lotto','Scadenza','Stato'],data.map(l=>`<tr><td>${esc(l.mag_articoli?.codice||'')} — ${esc(l.mag_articoli?.nome||'')}</td><td>${esc(l.numero_lotto||'—')}</td><td>${dateIt(l.data_scadenza)}</td><td>${expiryTag(l.data_scadenza)}</td></tr>`).join(''));
-   box.classList.remove('article-table-hidden');
- };
-
- p.querySelectorAll('.category-filter').forEach(btn=>btn.addEventListener('click',()=>{
-   selectedCategory=btn.dataset.cat;
-   p.querySelectorAll('.category-filter').forEach(x=>x.classList.toggle('active',x===btn));
-   draw();
- }));
- if(selectedCategory)draw();
-}
+async function renderScadenze(){return renderStockLots(true)}
 
 async function renderDotazioni(){
  await loadBase();
  const p=$('#page-dotazioni');
- const rows=(await safe(sb.from('mag_reintegri').select('*').order('ubicazione'))).filter(r=>r.ubicazione_codice.startsWith('MEZZO_'));
+ const rows=(await magReadAll(()=>sb.from('mag_reintegri').select('*').order('ubicazione_codice').order('articolo_id'))).filter(r=>String(r.ubicazione_codice||'').startsWith('MEZZO_'));
  let statusFilter=(dashboardTargetFilter?.page==='dotazioni')?dashboardTargetFilter.type:null;
  dashboardTargetFilter=null;
- let selectedCategory=statusFilter?'all':null;
+ let selectedCategory='all';
  const activeCats=cache.categorie.filter(c=>c.attiva);
  const catButtons=activeCats.map((c,i)=>`<button type="button" class="category-filter cat-${i%12}" data-cat="${c.id}">${esc(c.nome)}</button>`).join('');
 
  p.innerHTML=pageHead('Dotazioni ambulanze','<button class="btn primary" id="newReq">+ Imposta dotazione minima</button>')+
  `${statusFilter==='missing'?'<div class="notice" style="margin-bottom:12px"><strong>🚑 Vista: solo dotazioni da reintegrare</strong></div>':''}
- <div class="hint" style="margin-bottom:10px">${statusFilter?'Puoi restringere ulteriormente la vista scegliendo una categoria.':'Seleziona una categoria per visualizzare le dotazioni delle ambulanze.'}</div>
+ <div class="hint" style="margin-bottom:10px">${statusFilter?'Puoi restringere ulteriormente la vista scegliendo una categoria.':'Dotazioni fisiche delle ambulanze. Verifica separatamente le scadenze dei lotti.'}</div>
  <div class="category-buttons">
    <button type="button" class="category-filter ${selectedCategory==='all'?'active':''}" data-cat="all">Tutti</button>
    ${catButtons}
@@ -847,7 +857,7 @@ async function renderDotazioni(){
      return;
    }
    const data=filtered();
-   box.innerHTML=table(['Mezzo','Articolo','Minimo','Presente','Mancante',''],data.map(r=>`<tr><td><strong>${esc(r.ubicazione)}</strong></td><td>${esc(r.codice)} — ${esc(r.articolo)}</td><td>${fmt(r.quantita_minima)} ${esc(r.unita_misura)}</td><td>${fmt(r.quantita_attuale)}</td><td class="${Number(r.quantita_mancante)>0?'danger-text':'ok-text'}">${fmt(r.quantita_mancante)}</td><td>${Number(r.quantita_mancante)>0?`<button class="btn small primary" data-reintegra-art="${r.articolo_id}" data-reintegra-mezzo="${r.ubicazione_codice}" data-q="${r.quantita_mancante}">Reintegra</button>`:''}</td></tr>`).join(''));
+   box.innerHTML=table(['Mezzo','Articolo','Minimo','Presente (fisico)','Mancante',''],data.map(r=>`<tr><td><strong>${esc(r.ubicazione)}</strong></td><td>${esc(r.codice)} — ${esc(r.articolo)}</td><td>${fmt(r.quantita_minima)} ${esc(r.unita_misura)}</td><td>${fmt(r.quantita_attuale)}</td><td class="${Number(r.quantita_mancante)>0?'danger-text':'ok-text'}">${fmt(r.quantita_mancante)}</td><td>${Number(r.quantita_mancante)>0?`<button class="btn small primary" data-reintegra-art="${r.articolo_id}" data-reintegra-mezzo="${r.ubicazione_codice}" data-q="${r.quantita_mancante}">Reintegra</button>`:''}</td></tr>`).join(''));
    box.classList.remove('article-table-hidden');
  };
 
@@ -874,24 +884,22 @@ function reqModal(){const mezzi=cache.ubicazioni.filter(u=>u.tipo==='MEZZO');con
 async function renderInventario(){
  await loadBase();
  const p=$('#page-inventario');
- const inv=(await safe(sb.from('mag_inventario').select('*').order('articolo'))).filter(x=>x.ubicazione_codice==='MAG_CENTRALE'||x.ubicazione==='Magazzino centrale');
- let selectedCategory=null;
+ const inv=(await magInvAll()).filter(magCentral).sort((a,b)=>String(a.articolo||'').localeCompare(String(b.articolo||''),'it'));
+ let selectedCategory='all',mode='all',query='';const day=magToday();
  const activeCats=cache.categorie.filter(c=>c.attiva);
  const catButtons=activeCats.map((c,i)=>`<button type="button" class="category-filter cat-${i%12}" data-cat="${c.id}">${esc(c.nome)}</button>`).join('');
 
  p.innerHTML=pageHead('Inventario','<button class="btn ghost" id="csvInv">CSV</button><button class="btn ghost" onclick="window.print()">Stampa</button>')+
- `<div class="hint" style="margin-bottom:10px">Seleziona una categoria per visualizzare l’inventario.</div>
+ `<div class="stock-filterbar"><label>Cerca<input type="search" id="invSearch" placeholder="Articolo, codice, lotto…"></label><label>Stato<select id="invStatus"><option value="all">Tutti</option><option value="stock">Con giacenza</option><option value="expired">Scaduti con giacenza</option><option value="empty">Senza giacenza</option></select></label></div><p class="stock-subtle">Inventario fisico del magazzino centrale. I lotti scaduti sono evidenziati, senza modificare le quantità.</p>
  <div class="category-buttons">
    <button type="button" class="category-filter" data-cat="all">Tutti</button>
    ${catButtons}
  </div>
- <div id="inventarioTable" class="article-table-hidden"></div>`;
+ <div id="inventarioTable"></div>`;
 
  const filtered=()=>{
-   if(!selectedCategory)return [];
-   if(selectedCategory==='all')return inv;
    const catName=activeCats.find(c=>c.id===selectedCategory)?.nome||'';
-   return inv.filter(x=>String(x.categoria||'').trim()===catName);
+   return inv.filter(x=>(selectedCategory==='all'||String(x.categoria||'').trim()===catName)&&(!query||[x.codice,x.articolo,x.numero_lotto].join(' ').toLowerCase().includes(query))&&(mode==='stock'?magNum(x.quantita)>0:mode==='expired'?magNum(x.quantita)>0&&magExpired(x.data_scadenza,day):mode==='empty'?magNum(x.quantita)<=0:true));
  };
 
  const draw=()=>{
@@ -902,7 +910,7 @@ async function renderInventario(){
      return;
    }
    const data=filtered();
-   box.innerHTML=table(['Codice','Articolo','Categoria','Lotto','Scadenza','Ubicazione','Quantità','Azioni'],data.map((x,i)=>`<tr><td>${esc(x.codice)}</td><td>${esc(x.articolo)}</td><td>${esc(x.categoria||'')}</td><td>${esc(x.numero_lotto||'—')}</td><td>${dateIt(x.data_scadenza)}</td><td>${esc(x.ubicazione)}</td><td><strong>${fmt(x.quantita)} ${esc(x.unita_misura)}</strong></td><td><button type="button" class="btn small ghost" data-fix-qty="${i}">Correggi quantità</button></td></tr>`).join(''));
+   box.innerHTML=table(['Codice','Articolo','Categoria','Lotto','Scadenza','Ubicazione','Quantità','Azioni'],data.map((x,i)=>`<tr><td>${esc(x.codice)}</td><td>${esc(x.articolo)}</td><td>${esc(x.categoria||'')}</td><td>${esc(x.numero_lotto||'—')}</td><td>${dateIt(x.data_scadenza)}<small>${magNum(x.quantita)>0?expiryTag(x.data_scadenza,day):'Senza giacenza'}</small></td><td>${esc(x.ubicazione)}</td><td><strong>${fmt(x.quantita)} ${esc(x.unita_misura)}</strong></td><td><button type="button" class="btn small ghost" data-fix-qty="${i}">Correggi quantità</button></td></tr>`).join(''));
    box.querySelectorAll('[data-fix-qty]').forEach(btn=>btn.onclick=()=>correctInventoryQuantity(data[Number(btn.dataset.fixQty)]));
    box.classList.remove('article-table-hidden');
  };
@@ -913,6 +921,7 @@ async function renderInventario(){
    draw();
  }));
 
+ $('#invSearch').oninput=e=>{query=e.target.value.trim().toLowerCase();draw()};$('#invStatus').onchange=e=>{mode=e.target.value;draw()};p.querySelectorAll('.category-filter').forEach(x=>x.classList.toggle('active',x.dataset.cat===selectedCategory));draw();
  $('#csvInv').onclick=()=>{
    if(!selectedCategory){toast('Seleziona prima una categoria',true);return}
    const data=filtered();
@@ -961,7 +970,7 @@ async function renderRiordino(){
  const p=$('#page-riordino');
  const directLowStock=dashboardTargetFilter?.page==='riordino'&&dashboardTargetFilter?.type==='low-stock';
  dashboardTargetFilter=null;
- const r=await safe(sb.from('mag_riordino').select('*').order('nome'));
+ const r=magStockSuggestions(cache.articoli,await magInvAll(),magToday());
  const STORAGE_KEY='cge_magazzino_riordino_compilato_v1';
  let saved={};
  try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')||{}}catch(_){saved={}}
@@ -1010,19 +1019,19 @@ async function renderRiordino(){
   </div>
  </div>
  ${directLowStock?'<div class="notice" style="margin-bottom:12px"><strong>⚠ Vista: solo articoli sotto scorta</strong></div>':''}
- <div class="hint" style="margin-bottom:12px">Compila quantità, fornitore, note e stato. Le righe suggerite derivano automaticamente dalle scorte sotto il minimo.</div>
- <div class="category-buttons no-print" id="rioCategoryButtons">
+ <div class="hint" style="margin-bottom:12px">Suggerimenti: scorta non scaduta nel magazzino centrale sotto il minimo dell’articolo. Le quantità, note e gli ordini già compilati rimangono invariati. Nessun ordine viene inviato automaticamente.</div>
+ <div class="category-buttons no-print" id="rioCategoryButtons"><button type="button" class="category-filter active" data-rio-filter="all">Tutte</button>
    ${cache.categorie.filter(c=>c.attiva).map((cat,i)=>`<button type="button" class="category-filter cat-${i%12}" data-rio-filter="${cat.id}">${esc(cat.nome)}</button>`).join('')}
  </div>
  <div class="table-wrap">
   <table class="riordino-edit">
-   <thead><tr><th>Codice</th><th>Articolo</th><th>U.M.</th><th>Giacenza</th><th>Scorta min.</th><th>Da ordinare</th><th>Fornitore</th><th>Note</th><th>Ordinato</th></tr></thead>
+   <thead><tr><th>Codice</th><th>Articolo</th><th>U.M.</th><th>Non scaduta in sede</th><th>Scorta min.</th><th>Da ordinare</th><th>Fornitore</th><th>Note</th><th>Ordinato</th></tr></thead>
    <tbody id="rioBody">${autoRows}${manualRows}</tbody>
   </table>
  </div>`;
 
  const collect=()=>{
-   const out={};
+   const out=Object.fromEntries(Object.entries(saved).filter(([key])=>key.startsWith('auto:')));
    p.querySelectorAll('#rioBody tr').forEach(tr=>{
      const key=tr.dataset.rioKey;
      const obj={
@@ -1048,7 +1057,7 @@ async function renderRiordino(){
      const key=tr.dataset.rioKey||'';
      if(key.startsWith('manual:')){tr.style.display=directLowStock?'none':'';return;}
      const cat=tr.dataset.rioCat||'';
-     tr.style.display=(cat===filter)?'':'none';
+     tr.style.display=(filter==='all'||cat===filter)?'':'none';
    });
  }));
 
@@ -1072,11 +1081,11 @@ async function renderRiordino(){
    $('#rioBody').appendChild(tr);
  };
 
- p.addEventListener('click',e=>{
+ p.onclick=e=>{
    const b=e.target.closest('.delete-manual');
    if(!b)return;
    b.closest('tr')?.remove();
- });
+ };
 
  $('#printRio').onclick=()=>{
    localStorage.setItem(STORAGE_KEY,JSON.stringify(collect()));
@@ -1086,6 +1095,7 @@ async function renderRiordino(){
  $('#csvRio').onclick=()=>{
    const data=[];
    p.querySelectorAll('#rioBody tr').forEach(tr=>{
+     if(tr.hidden||tr.style.display==='none')return;
      const tds=tr.children;
      const key=tr.dataset.rioKey||'';
      const manual=key.startsWith('manual:');
@@ -1101,7 +1111,7 @@ async function renderRiordino(){
        tr.querySelector('.ordered-input')?.checked?'SI':'NO'
      ]);
    });
-   csv('riordino.csv',['Codice','Articolo','U.M.','Giacenza','Scorta minima','Da ordinare','Fornitore','Note','Ordinato'],data);
+   csv('riordino.csv',['Codice','Articolo','U.M.','Non scaduta in sede','Scorta minima','Da ordinare','Fornitore','Note','Ordinato'],data);
  };
 }
 
@@ -1112,9 +1122,12 @@ let vestiarioMostraAssegnazioni=false;
 let vestiarioMostraStorico=false;
 let vestiarioMostraModulo=false;
 let vestiarioMostraCensimenti=false;
+let stockVestFilter='all',stockVesRequest=0;
+function stockSelectedVes(){return vestiarioMostraGiacenze?'giacenze':vestiarioMostraRiordino?'riordino':vestiarioMostraAssegnazioni?'assegnati':vestiarioMostraStorico?'storico':vestiarioMostraModulo?'movimento':vestiarioMostraCensimenti?'censimenti':'menu'}
+function stockSetVesFlags(view,filter='all'){vestiarioMostraGiacenze=view==='giacenze';vestiarioMostraRiordino=view==='riordino';vestiarioMostraAssegnazioni=view==='assegnati';vestiarioMostraStorico=view==='storico';vestiarioMostraModulo=view==='movimento';vestiarioMostraCensimenti=view==='censimenti';stockVestFilter=filter;}
 async function renderVestiario(){
- const stock=await safe(sb.from('mag_vestiario').select('*').order('articolo').order('taglia'));
- const assegnazioni=await safe(sb.from('mag_vestiario_assegnazioni').select('*').order('consegnato_il',{ascending:false}));
+ const request=++stockVesRequest;
+ const [stock,assegnazioni]=await Promise.all([magStockAll(),magReadAll(()=>sb.from('mag_vestiario_assegnazioni').select('*').order('consegnato_il',{ascending:false}).order('id'))]);
  const censimenti=(vestiarioMostraCensimenti||vestiarioMostraAssegnazioni)?await safe(sb.from('vestiario_censimenti').select('*').order('compilato_il',{ascending:false})):[];
  let mancantiCensimento=[];let erroreMancanti=false;
  if(vestiarioMostraCensimenti){try{mancantiCensimento=await safe(sb.rpc('vestiario_censimento_mancanti'))||[]}catch(e){console.warn('Solleciti non disponibili',e);erroreMancanti=true}}
@@ -1133,17 +1146,27 @@ async function renderVestiario(){
  (censimenti||[]).forEach(a=>addPersonaVest(a.badge,a.nominativo,'Volontario'));
  const opzioniVest=[...personeVest.values()].sort((a,b)=>a.nome.localeCompare(b.nome,'it'));
  const opzioniPersonaleVest='<option value="">Seleziona personale…</option>'+opzioniVest.map((a,i)=>'<option value="'+i+'">'+esc(a.nome)+(a.badge?' — Badge '+esc(a.badge):'')+'</option>').join('');
- const p=$('#page-vestiario');
- const available=(stock||[]).reduce((sum,x)=>sum+Number(x.quantita||0),0);
- const daRiordinare=(stock||[]).filter(x=>Number(x.minima)>0&&Number(x.quantita)<Number(x.minima));
+ if(request!==stockVesRequest||currentPage!=='vestiario')return;
+ const p=$('#page-vestiario'),vestMetrics=magClothMetrics(stock,assegnazioni);
+ const available=vestMetrics.physical;
+ const daRiordinare=stock.filter(x=>magClothLow(x)||x.ordinato||magNum(x.da_ordinare)>0);
  const anomalieCensimento=(censimenti||[]).filter(c=>c.stato==='verificato').flatMap(c=>Object.entries(c.dotazione||{}).filter(([art,q])=>Number(q)>0).map(([art,q])=>({c,art,atteso:Number(q),registrato:assegnazioni.filter(a=>a.badge===c.badge&&a.origine_censimento&&a.articolo===art).reduce((t,a)=>t+Number(a.quantita_consegnata||0),0)})).filter(x=>x.atteso!==x.registrato));
  const personaleDotazioni=assegnazioni.reduce((a,x)=>{if(Number(x.quantita_consegnata)>Number(x.quantita_restituita))a.add(x.badge||x.nominativo);return a},new Set()).size;
- const capiAssegnati=assegnazioni.reduce((t,x)=>t+Math.max(0,Number(x.quantita_consegnata||0)-Number(x.quantita_restituita||0)),0);
- p.innerHTML=pageHead('Vestiario')+`
+ const capiAssegnati=vestMetrics.assigned;
+ const groupsBySize=new Map();stock.forEach(x=>{const key=JSON.stringify([x.articolo,x.taglia]),g=groupsBySize.get(key)||{articolo:x.articolo,taglia:x.taglia,usable:0,held:0,physical:0,low:false};g.physical+=magNum(x.quantita);if(magUsableCloth(x)){g.usable+=magNum(x.quantita);g.low=g.low||magClothLow(x)}else g.held+=magNum(x.quantita);groupsBySize.set(key,g)});
+ const summaries=[...groupsBySize.values()];
+ const vesTitles={menu:'Vestiario',giacenze:'Giacenze e taglie',riordino:'Riordino vestiario',assegnati:'Vestiario assegnato',storico:'Archivio movimenti vestiario',movimento:'Consegne e restituzioni',censimenti:'Censimento personale'};
+ const overviewTable=stockSelectedVes()==='menu'?'<div class="panel"><h3>Situazione per articolo e taglia</h3>'+table(['Articolo','Taglia','Idonei in sede','Da gestire','Totale fisico','Situazione'],summaries.map(g=>'<tr><td><strong>'+esc(g.articolo)+'</strong></td><td>'+esc(g.taglia)+'</td><td>'+fmt(g.usable)+'</td><td>'+fmt(g.held)+'</td><td>'+fmt(g.physical)+'</td><td>'+(g.low?'<span class="tag orange">Sotto una soglia</span>':'<span class="tag">—</span>')+'</td></tr>').join(''))+'</div>':'';
+ p.innerHTML=pageHead(vesTitles[stockSelectedVes()]||'Vestiario')+`
  <div class="panel"><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
  <img alt="Logo Croce Gialla Emergenza ODV" src="https://primary.jwwb.nl/public/s/b/j/temp-jdsqfuxejozahvwvidxb/logo-ridimensionato-no-sfondo-high.png?enable=upscale&amp;enable-io=true&amp;height=240" style="width:86px;height:86px;object-fit:contain">
- <div><h3>Magazzino vestiario</h3><p class="hint"><strong>${available}</strong> capi disponibili in sede · <strong>${capiAssegnati}</strong> capi presso il personale (${personaleDotazioni} persone). Le due quantità sono separate.</p></div></div><div class="actions" style="margin-top:12px;display:none"><button type="button" id="vesShowGiacenze" class="btn secondary">${vestiarioMostraGiacenze?'← Torna a registra movimento':'📦 Visualizza giacenze'}</button><button type="button" id="vesShowRiordino" class="btn secondary">${vestiarioMostraRiordino?'← Torna a registra movimento' :'🛒 Riordino ('+daRiordinare.length+')'}</button><button id="vesShowAssegnazioni" type="button" class="btn secondary">👕 Vestiario assegnato</button><button id="vesShowStorico" type="button" class="btn secondary">📋 Archivio movimenti</button></div></div>
- <div class="ves-cens-summary"><div><small>Disponibili in magazzino</small><strong>${available}</strong></div><div><small>Assegnati al personale</small><strong>${capiAssegnati}</strong></div><div><small>Da riordinare</small><strong>${daRiordinare.length}</strong></div></div>
+ <div><h3>Magazzino vestiario</h3><p class="hint"><strong>${available}</strong> capi fisicamente in sede, di cui <strong>${vestMetrics.usable}</strong> idonei · <strong>${capiAssegnati}</strong> capi presso il personale (${personaleDotazioni} persone). Le quantità sono separate.</p></div></div><div class="actions" style="margin-top:12px;display:none"><button type="button" id="vesShowGiacenze" class="btn secondary">${vestiarioMostraGiacenze?'← Torna a registra movimento':'📦 Visualizza giacenze'}</button><button type="button" id="vesShowRiordino" class="btn secondary">${vestiarioMostraRiordino?'← Torna a registra movimento' :'🛒 Riordino ('+daRiordinare.length+')'}</button><button id="vesShowAssegnazioni" type="button" class="btn secondary">👕 Vestiario assegnato</button><button id="vesShowStorico" type="button" class="btn secondary">📋 Archivio movimenti</button></div></div>
+ <div class="stock-kpis">${[
+ magStockKpi('Idonei in sede',vestMetrics.usable,'Nuovi / usati idonei','green'),
+ magStockKpi('Capi da gestire',vestMetrics.held,'Non conteggiati tra gli idonei',vestMetrics.held?'amber':''),
+ magStockKpi('Assegnati al personale',capiAssegnati,'Consegnati meno restituiti',''),
+ magStockKpi('Taglie idonee sotto scorta',vestMetrics.tagCount,'Minimi per singola condizione',vestMetrics.tagCount?'amber':'green')].join('')}</div>
+ ${overviewTable}
  <div id="vesDashboard" class="ves-dashboard">
  <button type="button" class="ves-tile ves-blue" data-ves-view="giacenze"><span class="ves-tile-icon">▣</span><strong>Giacenze</strong><span class="ves-arrow">›</span></button>
  <button type="button" class="ves-tile ves-yellow" data-ves-view="movimento"><span class="ves-tile-icon">▤</span><strong>Registra movimento</strong><span class="ves-arrow">›</span></button>
@@ -1153,7 +1176,7 @@ async function renderVestiario(){
  <button type="button" class="ves-tile ves-blue" data-ves-view="censimenti"><span class="ves-tile-icon">📝</span><strong>Censimento personale</strong><span class="ves-arrow">›</span></button>
  <button type="button" class="ves-tile ves-purple" data-ves-view="storico"><span class="ves-tile-icon">◷</span><strong>Archivio movimenti</strong><span class="ves-arrow">›</span></button>
  </div>
- <div class="actions" style="margin:14px 0"><button type="button" class="btn secondary" id="vesBackDashboard">⌂ Menu vestiario</button></div>
+ <div class="actions" style="margin:14px 0"><button type="button" class="btn secondary" id="vesBackDashboard">⌂ Riepilogo vestiario</button></div>
  ${vestiarioMostraCensimenti?`<div class="panel">
 <div class="actions" style="justify-content:space-between;align-items:center;gap:12px"><div><h3 style="margin:0">📝 Risposte censimento personale</h3><p class="hint">Le dichiarazioni non modificano le giacenze del magazzino.</p></div><div class="actions"><button type="button" class="btn primary" id="vesRemindMissing">📣 Sollecita mancanti (${erroreMancanti?'—':mancantiCensimento.length})</button><button type="button" class="btn secondary" id="vesCopyLink">🔗 Copia link</button><button type="button" class="btn secondary" id="vesCensPrint">🖨 Stampa</button></div></div>
 <div id="vesMissingPanel" class="ves-cens-missing" style="display:none">${erroreMancanti?'<p class="hint">Elenco dei mancanti temporaneamente non disponibile. Le risposte al censimento restano accessibili.</p>':''}<h4 style="margin:0 0 7px">Personale che non ha ancora compilato (${mancantiCensimento.length})</h4>
@@ -1201,17 +1224,21 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
 <label>Quantità<input id="vaQty" type="number" min="1" step="1" value="1"></label>
 <label>Note<input id="vaNote"></label></div>
 <p class="hint">Usa il badge e il nominativo della scheda personale. Alla conferma la giacenza viene scalata.</p><button id="vaConsegna" class="btn primary" type="button">Conferma consegna</button></div>
-<div class="panel"><h3>Vestiario assegnato e restituzioni</h3><p class="hint">📦 In sede: ${available} capi · 👕 Presso il personale: ${capiAssegnati} capi (${personaleDotazioni} persone). I capi da censimento sono dotazioni pregresse, non nuove consegne.</p><div class="grid-2" style="margin:10px 0"><label>Cerca personale, badge o capo<input id="vaSearch" type="search" placeholder="Cerca..."></label><label>Origine della dotazione<select id="vaOrigin"><option value="all">Tutte</option><option value="censimento">Da censimento</option><option value="consegna">Consegne registrate</option></select></label></div><div class="grid-2" style="margin:10px 0"><label>Scheda individuale<select id="vaPersonPrint"><option value="">Seleziona persona</option>${[...new Map(assegnazioni.filter(a=>Number(a.quantita_consegnata)>Number(a.quantita_restituita)).map(a=>[a.badge||a.nominativo,{badge:a.badge,nome:a.nominativo}])).values()].sort((a,b)=>a.nome.localeCompare(b.nome,"it")).map(a=>`<option value="${esc(a.badge||a.nome)}">${esc(a.nome)} — Badge ${esc(a.badge||"—")}</option>`).join("")}</select></label><div style="align-self:end"><button type="button" class="btn primary" id="vaPrintPerson">🖨 Stampa scheda individuale</button></div></div><button type="button" class="btn primary" id="vaPrintLatest" style="margin-bottom:12px">🖨 Stampa ultimo verbale di consegna</button><div class="ves-person-list">${[...assegnazioni.reduce((m,a)=>{const k=a.badge||a.nominativo;if(!m.has(k))m.set(k,[]);m.get(k).push(a);return m},new Map())].sort((a,b)=>a[1][0].nominativo.localeCompare(b[1][0].nominativo,'it')).map(([personKey,items])=>`<details class="ves-person-card" data-va-person="${esc((items[0].nominativo+' '+items[0].badge+' '+items.map(a=>a.articolo).join(' ')).toLowerCase())}" data-va-origin="${items.some(a=>a.origine_censimento)?'censimento':''} ${items.some(a=>!a.origine_censimento)?'consegna':''}"><summary class="ves-person-head"><span><b>${esc(items[0].nominativo)}</b><small>Badge ${esc(items[0].badge||'—')} · ${esc(items[0].tipo_personale)}</small></span><span class="ves-person-total">${items.reduce((n,a)=>n+Math.max(0,Number(a.quantita_consegnata)-Number(a.quantita_restituita)),0)} capi in dotazione</span><span class="ves-person-open">Dettagli ▾</span></summary><div class="ves-person-detail"><div class="actions" style="margin-bottom:12px"><button class="btn primary small" type="button" data-va-batch="${esc(personKey)}">↩ Restituzione multipla</button><button class="btn secondary small" type="button" data-va-sheet="${esc(personKey)}">🖨 Scheda personale</button><button class="btn secondary small" type="button" data-va-swap="${esc(personKey)}">⇄ Cambio taglia / sostituzione</button></div><div class="table-wrap"><table><thead><tr><th>Capo</th><th>Taglia</th><th>In dotazione</th><th>Origine</th><th>Azioni</th></tr></thead><tbody>${items.filter(a=>Number(a.quantita_consegnata)>Number(a.quantita_restituita)).map(a=>`<tr><td>${esc(a.articolo)}</td><td>${esc(a.taglia)}</td><td><b>${Number(a.quantita_consegnata)-Number(a.quantita_restituita)}</b></td><td>${a.origine_censimento?'📝 Censimento':'📦 Consegna'}</td><td>${a.origine_censimento?'<span class="hint">Dotazione censita</span>':`<button class="btn secondary small" data-va-print="${a.id}" type="button">Stampa verbale</button> <button class="btn secondary small" data-va-return="${a.id}" type="button">Restituzione</button>`}</td></tr>`).join('')||'<tr><td colspan="5">Nessun capo attualmente in dotazione</td></tr>'}</tbody></table></div></div></details>`).join('')||'<p class="hint">Nessuna dotazione registrata.</p>'}</div><div class="panel"><h3>Controllo dotazioni da censimento</h3><p class="hint">Confronto tra il censimento verificato e le registrazioni iniziali generate dal censimento. Le consegne e restituzioni successive non vengono considerate anomalie. Nessun dato viene modificato automaticamente.</p><p><strong>${anomalieCensimento.length}</strong> differenze da controllare.</p>${anomalieCensimento.length?`<div class="table-wrap"><table><thead><tr><th>Personale</th><th>Capo</th><th>Dichiarati</th><th>Registrati da censimento</th></tr></thead><tbody>${anomalieCensimento.map(x=>`<tr><td>${esc(x.c.nominativo)}</td><td>${esc(x.art)}</td><td>${x.atteso}</td><td>${x.registrato}</td></tr>`).join("")}</tbody></table></div>`:'<p class="hint">Nessuna differenza tra le quantità positive dichiarate e i dati iniziali sincronizzati.</p>'}</div><div class="panel"><h3>Report annuale vestiario</h3><div class="actions"><label>Anno <input id="vaReportYear" type="number" min="2020" max="2100" value="${new Date().getFullYear()}" style="max-width:110px"></label><button class="btn primary" id="vaAnnualReport" type="button">🖨 Stampa report annuale</button></div><p class="hint">Include le consegne registrate nell’anno e i movimenti di restituzione datati. La data delle restituzioni pregresse prive di dettaglio cronologico non può essere ricostruita.</p></div><div class="panel"><h3>Archivio verbali di restituzione</h3><div class="actions"><button class="btn secondary" id="vaPrintGeneral">🖨 Stampa riepilogo dotazioni</button><button class="btn secondary" id="vaPrintPurchases">🖨 Necessità di riordino per taglia</button></div><div class="ves-person-list" style="margin-top:12px">${verbaliRestituzione.map(v=>`<div class="ves-missing-row"><span><strong>${esc(v.nominativo)}</strong> — ${esc(new Date(v.registrato_il).toLocaleDateString('it-IT'))} — verbale n. ${v.id}</span><button class="btn secondary small" data-va-receipt="${v.id}" type="button">🖨 Ristampa</button></div>`).join('')||'<p class="hint">Nessuna restituzione multipla registrata.</p>'}</div></div></div>`:''}
- ${vestiarioMostraRiordino?`<div class="panel"><h3>Riordino vestiario</h3><button type="button" id="vesMerceRicevuta" class="btn secondary" style="margin-bottom:12px">📦 Merce ricevuta</button> <button type="button" class="btn primary" id="vesPrintRiordino" style="margin-bottom:12px">🖨 Stampa riordino</button><p class="hint">Articoli sotto la scorta minima. Puoi annotare quanti capi acquistare e segnare l'ordine effettuato.</p><div class="table-wrap"><table><thead><tr><th>Articolo</th><th>Taglia</th><th>Disponibili</th><th>Minimo</th><th>Da ordinare</th><th>Stato</th><th>Azioni</th></tr></thead><tbody>${daRiordinare.map(x=>`<tr><td>${esc(x.articolo)}</td><td>${esc(x.taglia)}</td><td>${esc(x.quantita)}</td><td>${esc(x.minima)}</td><td><input type="number" min="1" step="1" style="max-width:85px" data-ves-order-qty="${x.id}" value="${Number(x.da_ordinare)||Math.max(1,x.minima-x.quantita)}"></td><td>${x.ordinato?'Ordinato':'Da ordinare'}</td><td><button type="button" class="btn secondary small" data-ves-order="${x.id}">${x.ordinato?'Annulla ordine':'Segna ordinato'}</button></td></tr>`).join('')||'<tr><td colspan="7">Nessun articolo sotto la scorta minima.</td></tr>'}</tbody></table></div></div>`:''}
- ${vestiarioMostraGiacenze?`<div class="panel"><h3>Giacenze per articolo, taglia e stato</h3><button type="button" id="vesPrintInventario" class="btn primary" style="margin-bottom:12px">🖨 Stampa inventario</button><div class="table-wrap"><table><thead><tr><th>Articolo</th><th>Taglia</th><th>Stato</th><th>Disponibili</th><th>Minima</th><th>Azioni</th></tr></thead><tbody>${(stock||[]).map(x=>`<tr><td>${esc(x.articolo)}</td><td>${esc(x.taglia)}</td><td>${esc(x.condizione)}</td><td>${esc(x.quantita)}</td><td>${esc(x.minima)}</td><td><button type="button" class="btn secondary small" data-ves-edit="${x.id}">Modifica</button> <button type="button" class="btn danger small" data-ves-delete="${x.id}">Elimina</button></td></tr>`).join('')||'<tr><td colspan="6">Nessun capo caricato. Registra il primo carico.</td></tr>'}</tbody></table></div></div>` : ''}`;
+<div class="panel"><h3>Vestiario assegnato e restituzioni</h3><p class="hint">📦 Giacenza fisica in sede: ${available} capi (${vestMetrics.usable} idonei) · 👕 Presso il personale: ${capiAssegnati} capi (${personaleDotazioni} persone). I capi da censimento sono dotazioni pregresse, non nuove consegne.</p><div class="grid-2" style="margin:10px 0"><label>Cerca personale, badge o capo<input id="vaSearch" type="search" placeholder="Cerca..."></label><label>Origine della dotazione<select id="vaOrigin"><option value="all">Tutte</option><option value="censimento">Da censimento</option><option value="consegna">Consegne registrate</option></select></label></div><div class="grid-2" style="margin:10px 0"><label>Scheda individuale<select id="vaPersonPrint"><option value="">Seleziona persona</option>${[...new Map(assegnazioni.filter(a=>Number(a.quantita_consegnata)>Number(a.quantita_restituita)).map(a=>[a.badge||a.nominativo,{badge:a.badge,nome:a.nominativo}])).values()].sort((a,b)=>a.nome.localeCompare(b.nome,"it")).map(a=>`<option value="${esc(a.badge||a.nome)}">${esc(a.nome)} — Badge ${esc(a.badge||"—")}</option>`).join("")}</select></label><div style="align-self:end"><button type="button" class="btn primary" id="vaPrintPerson">🖨 Stampa scheda individuale</button></div></div><button type="button" class="btn primary" id="vaPrintLatest" style="margin-bottom:12px">🖨 Stampa ultimo verbale di consegna</button><div class="ves-person-list">${[...assegnazioni.reduce((m,a)=>{const k=a.badge||a.nominativo;if(!m.has(k))m.set(k,[]);m.get(k).push(a);return m},new Map())].sort((a,b)=>a[1][0].nominativo.localeCompare(b[1][0].nominativo,'it')).map(([personKey,items])=>`<details class="ves-person-card" data-va-person="${esc((items[0].nominativo+' '+items[0].badge+' '+items.map(a=>a.articolo).join(' ')).toLowerCase())}" data-va-origin="${items.some(a=>a.origine_censimento)?'censimento':''} ${items.some(a=>!a.origine_censimento)?'consegna':''}"><summary class="ves-person-head"><span><b>${esc(items[0].nominativo)}</b><small>Badge ${esc(items[0].badge||'—')} · ${esc(items[0].tipo_personale)}</small></span><span class="ves-person-total">${items.reduce((n,a)=>n+Math.max(0,Number(a.quantita_consegnata)-Number(a.quantita_restituita)),0)} capi in dotazione</span><span class="ves-person-open">Dettagli ▾</span></summary><div class="ves-person-detail"><div class="actions" style="margin-bottom:12px"><button class="btn primary small" type="button" data-va-batch="${esc(personKey)}">↩ Restituzione multipla</button><button class="btn secondary small" type="button" data-va-sheet="${esc(personKey)}">🖨 Scheda personale</button><button class="btn secondary small" type="button" data-va-swap="${esc(personKey)}">⇄ Cambio taglia / sostituzione</button></div><div class="table-wrap"><table><thead><tr><th>Capo</th><th>Taglia</th><th>In dotazione</th><th>Origine</th><th>Azioni</th></tr></thead><tbody>${items.filter(a=>Number(a.quantita_consegnata)>Number(a.quantita_restituita)).map(a=>`<tr><td>${esc(a.articolo)}</td><td>${esc(a.taglia)}</td><td><b>${Number(a.quantita_consegnata)-Number(a.quantita_restituita)}</b></td><td>${a.origine_censimento?'📝 Censimento':'📦 Consegna'}</td><td>${a.origine_censimento?'<span class="hint">Dotazione censita</span>':`<button class="btn secondary small" data-va-print="${a.id}" type="button">Stampa verbale</button> <button class="btn secondary small" data-va-return="${a.id}" type="button">Restituzione</button>`}</td></tr>`).join('')||'<tr><td colspan="5">Nessun capo attualmente in dotazione</td></tr>'}</tbody></table></div></div></details>`).join('')||'<p class="hint">Nessuna dotazione registrata.</p>'}</div><div class="panel"><h3>Controllo dotazioni da censimento</h3><p class="hint">Confronto tra il censimento verificato e le registrazioni iniziali generate dal censimento. Le consegne e restituzioni successive non vengono considerate anomalie. Nessun dato viene modificato automaticamente.</p><p><strong>${anomalieCensimento.length}</strong> differenze da controllare.</p>${anomalieCensimento.length?`<div class="table-wrap"><table><thead><tr><th>Personale</th><th>Capo</th><th>Dichiarati</th><th>Registrati da censimento</th></tr></thead><tbody>${anomalieCensimento.map(x=>`<tr><td>${esc(x.c.nominativo)}</td><td>${esc(x.art)}</td><td>${x.atteso}</td><td>${x.registrato}</td></tr>`).join("")}</tbody></table></div>`:'<p class="hint">Nessuna differenza tra le quantità positive dichiarate e i dati iniziali sincronizzati.</p>'}</div><div class="panel"><h3>Report annuale vestiario</h3><div class="actions"><label>Anno <input id="vaReportYear" type="number" min="2020" max="2100" value="${new Date().getFullYear()}" style="max-width:110px"></label><button class="btn primary" id="vaAnnualReport" type="button">🖨 Stampa report annuale</button></div><p class="hint">Include le consegne registrate nell’anno e i movimenti di restituzione datati. La data delle restituzioni pregresse prive di dettaglio cronologico non può essere ricostruita.</p></div><div class="panel"><h3>Archivio verbali di restituzione</h3><div class="actions"><button class="btn secondary" id="vaPrintGeneral">🖨 Stampa riepilogo dotazioni</button><button class="btn secondary" id="vaPrintPurchases">🖨 Necessità di riordino per taglia</button></div><div class="ves-person-list" style="margin-top:12px">${verbaliRestituzione.map(v=>`<div class="ves-missing-row"><span><strong>${esc(v.nominativo)}</strong> — ${esc(new Date(v.registrato_il).toLocaleDateString('it-IT'))} — verbale n. ${v.id}</span><button class="btn secondary small" data-va-receipt="${v.id}" type="button">🖨 Ristampa</button></div>`).join('')||'<p class="hint">Nessuna restituzione multipla registrata.</p>'}</div></div></div>`:''}
+ ${vestiarioMostraRiordino?`<div class="panel"><h3>Riordino vestiario</h3><button type="button" id="vesMerceRicevuta" class="btn secondary" style="margin-bottom:12px">📦 Merce ricevuta</button> <button type="button" class="btn primary" id="vesPrintRiordino" style="margin-bottom:12px">🖨 Stampa riordino</button><p class="hint">Minimi per articolo, taglia e stato. Sono incluse anche le righe con un ordine già annotato; puoi modificarle o segnare l'ordine effettuato.</p><div class="table-wrap"><table><thead><tr><th>Articolo</th><th>Taglia</th><th>Condizione</th><th>Quantità fisica</th><th>Minimo</th><th>Da ordinare</th><th>Stato ordine</th><th>Azioni</th></tr></thead><tbody>${daRiordinare.map(x=>`<tr><td>${esc(x.articolo)}</td><td>${esc(x.taglia)}</td><td>${esc(x.condizione)}</td><td>${esc(x.quantita)}</td><td>${esc(x.minima)}</td><td><input type="number" min="1" step="1" style="max-width:85px" data-ves-order-qty="${x.id}" value="${Number(x.da_ordinare)||Math.max(1,x.minima-x.quantita)}"></td><td>${x.ordinato?'Ordinato':'Da ordinare'}</td><td><button type="button" class="btn secondary small" data-ves-order="${x.id}">${x.ordinato?'Annulla ordine':'Segna ordinato'}</button></td></tr>`).join('')||'<tr><td colspan="8">Nessuna riga sotto minimo o ordine annotato.</td></tr>'}</tbody></table></div></div>`:''}
+ ${vestiarioMostraGiacenze?`<div class="panel"><h3>Giacenze per articolo, taglia e stato</h3><button type="button" id="vesPrintInventario" class="btn primary" style="margin-bottom:12px">🖨 Stampa inventario</button><p class="stock-subtle">Nuovo e Usato idoneo sono disponibili in sede secondo lo stato registrato. Gli altri stati rimangono in giacenza fisica, separati dall'idoneità. Le soglie sono per singola condizione.</p>
+ <div class="stock-filterbar"><label>Cerca capo o taglia<input type="search" id="vesStockSearch" placeholder="Es. Felpa, 3XL"></label><label>Taglia<select id="vesStockSize"><option value="all">Tutte</option>${[...new Set(stock.map(x=>x.taglia))].map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('')}</select></label><label>Stato<select id="vesStockState"><option value="all">Tutti</option><option value="usable">Idonei</option><option value="held">Da gestire</option><option value="low">Sotto minimo</option></select></label><button type="button" id="vesStockReset" class="btn ghost">Azzera filtri</button></div><p class="stock-subtle" id="vesStockCount"></p>
+ <div class="table-wrap"><table><thead><tr><th>Articolo</th><th>Taglia</th><th>Stato</th><th>Idonei in sede</th><th>Da gestire</th><th>Minima per stato</th><th>Azioni</th></tr></thead><tbody>${stock.map(x=>`<tr data-ves-stock-row="${esc(x.id)}"><td><strong>${esc(x.articolo)}</strong></td><td>${esc(x.taglia)}</td><td>${esc(x.condizione)}</td><td>${magUsableCloth(x)?fmt(x.quantita):'—'}</td><td>${!magUsableCloth(x)?fmt(x.quantita):'—'}</td><td>${esc(x.minima)} ${magClothLow(x)?'<span class="tag orange">Sotto minimo</span>':''}</td><td><button type="button" class="btn secondary small" data-ves-edit="${x.id}">Modifica</button> <button type="button" class="btn danger small" data-ves-delete="${x.id}">Elimina</button></td></tr>`).join('')||'<tr><td colspan="7">Nessun capo caricato. Registra il primo carico.</td></tr>'}</tbody></table></div></div>` : ''}`;
  const selectedVesView=vestiarioMostraGiacenze?'giacenze':vestiarioMostraRiordino?'riordino':vestiarioMostraAssegnazioni?'assegnati':vestiarioMostraStorico?'storico':vestiarioMostraModulo?'movimento':vestiarioMostraCensimenti?'censimenti':'';
  const dashVes=$('#vesDashboard');
- if(selectedVesView)dashVes.classList.add('hidden');else $('#vesBackDashboard').classList.add('hidden');
- const setVesView=async view=>{
-  vestiarioMostraGiacenze=view==='giacenze';vestiarioMostraRiordino=view==='riordino';vestiarioMostraAssegnazioni=view==='assegnati';vestiarioMostraStorico=view==='storico';vestiarioMostraModulo=view==='movimento';vestiarioMostraCensimenti=view==='censimenti';
-  await renderVestiario();
- };
+ dashVes.classList.add('hidden');if(!selectedVesView)$('#vesBackDashboard').classList.add('hidden');syncStockNav(false);
+ const setVesView=async view=>{stockSetVesFlags(view);await renderVestiario();};
  $('#vesBackDashboard').onclick=()=>setVesView('menu');
+ if($('#vesStockState')){
+  const state=$('#vesStockState'),search=$('#vesStockSearch'),size=$('#vesStockSize'),byId=new Map(stock.map(x=>[String(x.id),x]));if(['all','usable','held','low'].includes(stockVestFilter))state.value=stockVestFilter;
+  const drawStock=()=>{stockVestFilter=state.value;const q=search.value.trim().toLowerCase();let count=0;p.querySelectorAll('[data-ves-stock-row]').forEach(row=>{const x=byId.get(row.dataset.vesStockRow);const match=!!x&&(!q||[x.articolo,x.taglia,x.condizione].join(' ').toLowerCase().includes(q))&&(size.value==='all'||x.taglia===size.value)&&(state.value==='usable'?magUsableCloth(x)&&magNum(x.quantita)>0:state.value==='held'?!magUsableCloth(x)&&magNum(x.quantita)>0:state.value==='low'?magClothLow(x):true);row.hidden=!match;if(match)count++});$('#vesStockCount').textContent=count+' riga/e visualizzate'};
+  state.onchange=drawStock;size.onchange=drawStock;search.oninput=drawStock;$('#vesStockReset').onclick=()=>{state.value='all';size.value='all';search.value='';drawStock()};drawStock();
+ }
  if($('#vesCopyLink'))$('#vesCopyLink').onclick=async()=>{const url='https://crocegialladormelletto-maker.github.io/gestionale-croce-gialla/censimento-vestiario/';try{await navigator.clipboard.writeText(url);toast('Link censimento copiato')}catch(e){window.prompt('Copia il link',url)}};
  if($('#vesCensPrint'))$('#vesCensPrint').onclick=()=>window.print();
  const reminderLink='https://crocegialladormelletto-maker.github.io/gestionale-croce-gialla/censimento-vestiario/';
@@ -1278,14 +1305,17 @@ ${censimenti.map(x=>`<article class="ves-cens-card" data-cens-person="${esc((x.n
   matching.forEach(x=>byState.set(x.condizione,(byState.get(x.condizione)||0)+Number(x.quantita||0)));
   const disponibili=[...byState.entries()].filter(([stato,n])=>n>0);
   const preferenza=['Nuovo','Usato idoneo','Da lavare','Da riparare','Da dismettere'];
-  disponibili.sort((a,b)=>preferenza.indexOf(a[0])-preferenza.indexOf(b[0]));
+  const rank=s=>{const i=preferenza.indexOf(s);return i<0?preferenza.length:i};
+  disponibili.sort((a,b)=>rank(a[0])-rank(b[0]));
   const select=$('#vaCond'),precedente=select.value;
-  select.innerHTML=disponibili.length?disponibili.map(([stato,n])=>'<option value="'+esc(stato)+'">'+esc(stato)+' ('+n+' disponibili)</option>').join(''):'<option value="">Nessuna giacenza sufficiente</option>';
-  const selezionato=mantieniScelta&&disponibili.some(([stato])=>stato===precedente)?precedente:disponibili[0]?.[0]||'';
+  const idonei=disponibili.filter(([stato])=>magUsableCloth({condizione:stato}));
+  const proposto=idonei.find(([,n])=>n>=qty)?.[0]||idonei[0]?.[0]||'';
+  const selezionato=mantieniScelta&&disponibili.some(([stato])=>stato===precedente)?precedente:proposto;
+  select.innerHTML='<option value="">Seleziona stato</option>'+disponibili.map(([stato,n])=>'<option value="'+esc(stato)+'">'+esc(stato)+' ('+n+(magUsableCloth({condizione:stato})?' idonei':' da gestire')+')</option>').join('');
   select.value=selezionato;
-  const totale=[...byState.values()].reduce((a,b)=>a+b,0);
+  const totaleIdonei=idonei.reduce((a,b)=>a+b[1],0),totaleFisico=[...byState.values()].reduce((a,b)=>a+b,0);
   const hint=$('#vaDisponibilita');
-  if(hint)hint.textContent=selezionato?'Stato proposto automaticamente: '+selezionato+' · Disponibili: '+byState.get(selezionato)+' · Totale taglia: '+totale:(totale?'La quantità richiesta non è disponibile in un singolo stato. Riduci la quantità o verifica le giacenze.':'Nessun capo disponibile per questa taglia.');
+  if(hint)hint.textContent=selezionato?'Stato selezionato: '+selezionato+' · Quantità nello stato: '+byState.get(selezionato)+' · Idonei taglia: '+totaleIdonei+' / fisici: '+totaleFisico+(!magUsableCloth({condizione:selezionato})?' · Capo da gestire, non conteggiato fra gli idonei.':''):(totaleFisico?'Nessun capo idoneo proposto per questa taglia. Verifica gli stati del materiale.':'Nessun capo in giacenza per questa taglia.');
  };
  if($('#vaCond')){
   const box=document.createElement('p');box.id='vaDisponibilita';box.className='hint';$('#vaConsegna').before(box);
